@@ -45,12 +45,12 @@ En texto: el diseño del lienzo se convirtió una vez en `index.html`; ese archi
 
 ## Por dónde empezar si falla
 1. `cd ~/code/kora-landing && vercel ls` para ver los despliegues y su estado.
-2. Redesplegar: `vercel --prod --scope aitor17`.
+2. Redesplegar: hacer push a `main` (se publica solo) o, a mano, `vercel --prod --scope aitor17`.
 3. Comprobar que `index.html` y `logo.jpg` están en la carpeta.
 
 ## Edición por Kora con Codex (ChatGPT)
 
-Repositorio público en GitHub, sin colaboradores. La persona de Kora trabaja en su propio fork: conecta su fork a Codex, Codex lee `AGENTS.md` (reglas, diseño y tono para hablar con alguien no técnico), ella acepta los cambios en su fork y abre un pull request contra este repositorio (Contribute › Open pull request). Solo Aitor hace el merge a `main`, que despliega en producción. Si el proyecto de Vercel está conectado a GitHub, los PR desde forks necesitan que Aitor autorice la vista previa en Vercel. Guía para ella, en lenguaje llano: `GUIA.md`. Estos tres archivos de documentación no se despliegan (`.vercelignore`).
+Repositorio público en GitHub, sin colaboradores. La persona de Kora trabaja en su propio fork: conecta su fork a Codex, Codex lee `AGENTS.md` (reglas, diseño y tono para hablar con alguien no técnico), ella acepta los cambios en su fork y abre un pull request contra este repositorio (Contribute › Open pull request). Solo Aitor hace el merge a `main`, que despliega en producción. El proyecto de Vercel está conectado a este repositorio desde el 2026-11-30 (rama de producción `main`): cada merge a `main` se publica solo, y cada PR tiene vista previa. Los PR desde forks tienen la protección de forks de Vercel activa, así que su vista previa necesita que Aitor la autorice desde el aviso del PR. Guía para ella, en lenguaje llano: `GUIA.md`. Estos tres archivos de documentación no se despliegan (`.vercelignore`).
 
 Este repositorio está fuera del monorepo de `~/code` (excluido en `~/code/.gitignore`, igual que billar-web).
 
