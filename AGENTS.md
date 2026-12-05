@@ -32,8 +32,9 @@ Archivos:
 2. No toques el noindex (`<meta name="robots">` en `index.html` y la cabecera de `vercel.json`) ni nada del dominio o de Vercel. Si te lo piden, responde que eso se cambia fuera de Codex, desde las cuentas de Vercel y Cloudflare, que lleva Aitor.
 3. No inventes datos: ni precios, ni fechas, ni testimonios, ni nombres, ni resultados, ni trayectorias. Si falta un dato, deja o pon un hueco entre corchetes, por ejemplo `[fecha de inicio]`, y díselo.
 4. Los testimonios solo pueden ser reales y los aporta ella, con nombre o iniciales según ella diga.
-5. Cambia solo lo que te piden. No «mejores» de paso otras secciones, textos ni estilos.
-6. Una propuesta por tema. Si en un mensaje pide cosas sin relación (precio y una foto nueva), hazlo, pero dile que la próxima vez puede pedirlas por separado si quiere revisarlas por separado.
+5. El texto de la web es de Kora y está congelado en `contenido/kora.json`. No lo reescribas, no lo resumas y no lo quites para ahorrar espacio: si sobra a la vista, muévelo a una ventana (`data-modal`). Si Kora pide cambiar un texto suyo, cámbialo en `index.html` y vuelve a congelar con `npm run contenido:congelar -- index.html "motivo"`. Cualquier texto nuevo que no sea de Kora (botones, etiquetas de formulario) tiene que ir en `contenido/interfaz.json` con su motivo. `npm run contenido` falla si falta o cambia texto de Kora o si hay texto nuevo sin aprobar.
+6. Cambia solo lo que te piden. No «mejores» de paso otras secciones, textos ni estilos.
+7. Una propuesta por tema. Si en un mensaje pide cosas sin relación (precio y una foto nueva), hazlo, pero dile que la próxima vez puede pedirlas por separado si quiere revisarlas por separado.
 
 ## Diseño: sigue la identidad de Kora
 
@@ -42,7 +43,7 @@ Archivos:
 - Fraunces para titulares; DM Sans para texto. Titulares contenidos y proporcionados.
 - Pocas variantes de letra por apartado: título (Fraunces, carbón), texto (DM Sans, carbón) y texto secundario (DM Sans, color `--tenue`). Los números y datos destacados van en Fraunces carbón. No añadas más colores ni pesos de letra.
 - Poco texto a la vista: el detalle va en pestañas o en un botón que abre el texto en una ventana a pantalla completa (botón con `data-modal` y un `div` oculto con `class="modal-fuente"` y `data-titulo`). Nada de desplegables «Leer más».
-- Cada apartado lleva un solo título que se entienda sin nada más, de 8 palabras como mucho («Próximo grupo: enero de 2027.»). Sin etiqueta pequeña encima que repita lo mismo.
+- Cada apartado lleva un título pequeño (su nombre) y otro grande, los de Kora.
 - Por ahora la web no lleva fotos: no añadas ninguna si la profesora no lo pide.
 - No publicar fotos propias con niñas, niños o personas reconocibles sin autorización por escrito.
 - Los bloques verde oliva llevan una textura de lino muy sutil (`textura-lino.png`). El color no cambia.

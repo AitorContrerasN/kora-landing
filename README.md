@@ -1,6 +1,14 @@
 # Kora · landing (maqueta)
 
-Estado: **maqueta publicada**. La página está en Vercel, pero tiene huecos entre corchetes y el formulario no envía nada. No está indexada en buscadores (noindex por meta y por cabecera).
+Estado: **maqueta publicada**. Versión vigente: **v4** (2026-12-05). El formulario no envía nada hasta que se pegue la clave de Web3Forms y no está indexada en buscadores (noindex por meta y por cabecera).
+
+Documentación:
+- [docs/decisiones.md](docs/decisiones.md): qué se ha decidido, por qué, mapa de versiones y lo pendiente. **Empieza por aquí si llegas nuevo.**
+- [docs/auditoria-movil.md](docs/auditoria-movil.md): auditoría de contenidos y navegación móvil.
+- [AGENTS.md](AGENTS.md): reglas para editar la web (Codex y cualquier asistente).
+- [GUIA.md](GUIA.md): guía de Yolanda para cambiar la web con Codex.
+
+Antes de dar un cambio por bueno: `npm install`, `npm run pantallas:instalar` (la primera vez) y `npm run pantallas`, que pasa la prueba de pantalla y la de contenido.
 
 ## Qué es
 Una landing de una sola página para Kora Oposiciones (preparación de oposiciones de Educación Infantil, Comunitat Valenciana, presencial en Petrer). Es un HTML estático con Tailwind CSS v4, sin backend. Vercel no compila nada: `styles.css` se genera antes de subir los cambios con `npx @tailwindcss/cli@4 -i tailwind.input.css -o styles.css --minify` (necesita `tailwindcss@4` instalado).
@@ -49,9 +57,41 @@ En texto: el diseño del lienzo se convirtió una vez en `index.html`; ese archi
 3. Comprobar que `index.html`, `styles.css` y los `.svg` están en la carpeta.
 4. Si el check de Vercel de un PR sale en rojo con «Authorization required to deploy» o un aviso de que el autor no tiene acceso, abrir **Details** en el PR con la sesión de Vercel de Aitor y autorizar. Si pasa en todos los PR de Yolanda, valorar añadirla al equipo de Vercel (puede requerir plan de pago).
 
+## Versión 4: el texto de Kora, entero y protegido
+
+Estado: **versión vigente** (rama `v4`, 2026-12-05; se publica al fusionar su PR en `main`). Estructura de la v3 con el texto de la web publicada recuperado palabra por palabra.
+
+Por qué: la v2 y la v3 habían quitado o resumido texto de Kora para acortar la página. Comparación de la web publicada (https://koraoposiciones.com, idéntica al commit `33853b1`) con la v3: de 285 bloques de texto, 203 iguales, 45 eliminados (unas 540 palabras) y 37 recortados (unas 350); y 17 bloques escritos por Claude (unas 120 palabras).
+
+Qué hace la v4:
+- Recupera los títulos y etiquetas originales de cada apartado.
+- Devuelve todo lo eliminado; lo largo va en ventanas a pantalla completa: «Cómo organizamos la formación», «Ajuste de horario», «Más allá de las sesiones presenciales», «La cuota incluye», la trayectoria completa con «Hace años / Hoy», las 10 preguntas frecuentes originales.
+- Las dos frases que salieron de la portada están en la entrada de Nosotras.
+- Donde había un texto de Kora, sustituye el de Claude (entrada y agradecimiento de Contacto, «También puedes escribirnos directamente:», datos de Próximo grupo, «Comunidad Valenciana»).
+
+### Protección del texto (`npm run contenido`)
+
+- `contenido/kora.json`: el texto de Kora congelado (299 bloques), con su fuente y fecha.
+- `contenido/excluidos.json`: textos de Kora quitados a propósito, con motivo (2: el botón «Conoce nuestra preparación» y el hueco de datos pendientes).
+- `contenido/interfaz.json`: textos que no son de Kora y están aprobados, con motivo (12: botones, opciones del formulario, línea de datos de la portada, barra fija).
+- `tests/contenido.spec.js`: abre la página en WebKit (iPhone 13) y falla si falta o cambia un texto de Kora (comparación exacta salvo espacios) o si aparece un texto que no es de Kora y no está aprobado. Se ejecuta también con `npm run pantallas`.
+- `tests/congelar-contenido.js` (`npm run contenido:congelar -- archivo.html "fuente"`): vuelve a congelar cuando Kora cambia su texto a propósito.
+
+```
+contenido/kora.json + interfaz.json + excluidos.json ──▶ tests/contenido.spec.js ◀── index.html servido en :4173
+                                                              │
+                                                              ▼
+                                       «faltan» (texto de Kora perdido) / «nuevos» (texto sin aprobar)
+```
+En texto: la prueba compara el texto de la página con el de Kora y con la lista de aprobados, y enumera lo que falta y lo que sobra.
+
+Cómo se ve cuando funciona: `passed`. Cuando falla: la lista exacta de textos que faltan o sobran. Por dónde empezar si falla: si el cambio era a propósito de Kora, volver a congelar; si no, restaurar el texto.
+
+Último uso: 2026-12-05, todo correcto. Comprobada además con una prueba de mutación: detecta una palabra quitada en una respuesta y un texto inventado.
+
 ## Versión 3: portada reducida y menos ruido
 
-Estado: **maqueta en local** (rama `v3`, 2026-12-05), sobre la v2.
+Estado: **histórica** (rama `v3`). Lo que se mantiene y lo que se deshizo en la v4: `docs/decisiones.md`.
 - Portada: lema, una línea «Oposiciones de Infantil en Petrer / Enero 2027 · martes · 200 € al mes» y el botón (propuesta 2 de las diez del artefacto, pestaña «Portadas»).
 - Fuera las etiquetas pequeñas encima de los títulos; cada título se explica solo.
 - Voces: tarjetas con una frase literal de cada reseña, carril deslizable en móvil y la reseña completa en ventana.
@@ -61,7 +101,7 @@ Estado: **maqueta en local** (rama `v3`, 2026-12-05), sobre la v2.
 
 ## Versión 2: estructura tras la auditoría móvil
 
-Estado: **maqueta en local** (rama `v2-auditoria`, 2026-12-05). Aplica la auditoría de estructura y navegación móvil (informe: https://claude.ai/artifact/R3xXqPrHyWaz8eDVRqfbQP).
+Estado: **histórica** (rama `v2-auditoria`). Aplica la auditoría de estructura y navegación móvil (informe: `docs/auditoria-movil.md`). La v4 recupera el texto de Kora que aquí se recortó.
 
 Qué cambia frente a la v1, medido en iPhone 13 con Safari:
 - Fecha, horario, lugar y cuota pasan de la pantalla 12 a la primera, en la caja «Próximo grupo» de la portada.
@@ -74,7 +114,7 @@ Qué cambia frente a la v1, medido en iPhone 13 con Safari:
 
 Pendiente de datos de Kora (están como comentarios `Pendiente` en `index.html`): clave de Web3Forms, política de privacidad y páginas legales con sus enlaces, nombres y foto de las maestras, número de plazas, respuestas a las dudas de compra (plazas, matrícula, coste total, lengua, convocatoria, cómo se reserva), plazo de respuesta y si atienden por WhatsApp, porcentaje de aprobadas.
 
-Cómo se generó: el script `build_v2.py` (fuera del repo) reordenó y recortó el `index.html` de la v1 reutilizando los textos de Kora tal cual; a partir de aquí la fuente de verdad vuelve a ser `index.html`.
+Cómo se generó: el script `docs/historial/build_v2.py` reordenó y recortó el `index.html` de la v1 reutilizando los textos de Kora tal cual; a partir de aquí la fuente de verdad vuelve a ser `index.html`.
 
 ## Pantalla de referencia y pruebas de pantalla
 
@@ -119,13 +159,14 @@ Por dónde empezar si falla: si dice que no encuentra WebKit, `npm run pantallas
 
 ## Edición por Kora con Codex (ChatGPT)
 
-Repositorio público en GitHub. Desde el 2026-12-05 Yolanda (`YAGYols`), de Kora, es colaboradora con el mismo peso que Aitor: trabaja en ramas de este repositorio, no en un fork, y puede aceptar PR y hacer merge a `main` igual que él. Conecta este repositorio a Codex, Codex lee `AGENTS.md` (reglas, diseño y tono para hablar con alguien no técnico) y abre un PR contra `main` (Create PR). El proyecto de Vercel está conectado a este repositorio desde el 2026-11-30 (rama de producción `main`): cada merge a `main` se publica solo, y cada PR tiene vista previa. Como las ramas están en este repositorio, la vista previa sale sin autorización (la protección de forks de Vercel solo afecta a PR desde forks, como el PR #1, el último que hizo desde su fork). Lo que sigue siendo solo de Aitor son las cuentas: Vercel (scope `aitor17`, plan personal) y Cloudflare (dominio y DNS); Yolanda no tiene acceso a ellas. Sin comprobar: si Vercel llegara a bloquear despliegues porque el autor del commit no es miembro del equipo de Vercel, el aviso saldría en el PR; en ese caso, ver la sección «Por dónde empezar si falla». Guía para ella, en lenguaje llano: `GUIA.md`. Estos tres archivos de documentación no se despliegan (`.vercelignore`).
+Repositorio público en GitHub. Desde el 2026-12-05 Yolanda (`YAGYols`), de Kora, pasa a colaboradora con el mismo peso que Aitor (pendiente: que Aitor le envíe la invitación y ella la acepte): trabaja en ramas de este repositorio, no en un fork, y puede aceptar PR y hacer merge a `main` igual que él. Conecta este repositorio a Codex, Codex lee `AGENTS.md` (reglas, diseño y tono para hablar con alguien no técnico) y abre un PR contra `main` (Create PR). El proyecto de Vercel está conectado a este repositorio desde el 2026-11-30 (rama de producción `main`): cada merge a `main` se publica solo, y cada PR tiene vista previa. Como las ramas están en este repositorio, la vista previa sale sin autorización (la protección de forks de Vercel solo afecta a PR desde forks, como el PR #1, el último que hizo desde su fork). Lo que sigue siendo solo de Aitor son las cuentas: Vercel (scope `aitor17`, plan personal) y Cloudflare (dominio y DNS); Yolanda no tiene acceso a ellas. Sin comprobar: si Vercel llegara a bloquear despliegues porque el autor del commit no es miembro del equipo de Vercel, el aviso saldría en el PR; en ese caso, ver la sección «Por dónde empezar si falla». Guía para ella, en lenguaje llano: `GUIA.md`. Estos tres archivos de documentación no se despliegan (`.vercelignore`).
 
 Este repositorio está fuera del monorepo de `~/code` (excluido en `~/code/.gitignore`, igual que billar-web).
 
 ## Pendiente antes de pasarla a real
-- Contenido de Kora: manifiesto definitivo, nombres, trayectoria y foto de las maestras, testimonios reales, dirección, hora, fecha de inicio, plazas, precio y respuestas de las preguntas frecuentes.
-- Conectar el formulario a algún destino (email, CRM o Formspree, por ejemplo) con su aviso de privacidad.
+- Lista completa y actualizada en `docs/decisiones.md`, sección «Lo que no se ha tratado o queda pendiente».
+- Pegar la clave de Web3Forms y publicar la política de privacidad y los textos legales con sus enlaces.
+- Datos de Kora: nombres y foto de las maestras, plazas, respuestas a las dudas de compra, plazo de respuesta, porcentaje de aprobadas.
 - Quitar el noindex (`<meta name="robots">` en `index.html` y `vercel.json`).
 - Dominio propio y analítica, si procede.
 

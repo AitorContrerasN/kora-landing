@@ -83,6 +83,24 @@
   .cuota{background:var(--color-oliva);color:var(--color-marfil);border-radius:var(--radio);padding:28px 22px}
   .cuota h3{color:var(--color-marfil);margin-bottom:10px}
   .cuota strong{font-weight:700}
+  .cuota .precio{font:600 20px/1 var(--font-titulo);margin-bottom:6px}
+  .cuota .precio span{font-size:var(--t-cifra)}
+  .sobre-oliva .mas,.cuota .mas{color:var(--color-marfil)}
+  .sobre-oliva .panel .mas{color:var(--color-carbon)}
+  /* Lo que incluye la cuota, dentro de la ventana */
+  .incluye{font-weight:600}
+  .momentos{display:grid;gap:28px;margin-top:20px}
+  .momentos>div{border-top:2px solid var(--color-terracota);padding-top:14px}
+  .momentos h3{margin:0 0 12px}
+  .momentos ul{display:flex;flex-direction:column;gap:12px}
+  .momentos li{position:relative;padding-left:40px;line-height:1.5}
+  .momentos li::before{content:'';position:absolute;left:0;top:-.05em;width:26px;height:26px;background:url(isotipo.svg) center/contain no-repeat}
+  .momentos strong{font-weight:700}
+  /* Nosotras */
+  .donde-nos{margin-top:14px;font:600 19px/1.35 var(--font-titulo)}
+  .hito-et{margin-top:22px;font-size:var(--t-menor);color:var(--tenue)}
+  .hito-et strong{font:600 17px var(--font-titulo);color:var(--color-carbon)}
+  .relato-p{margin-top:22px;font:500 19px/1.4 var(--font-titulo)}
   @media (min-width:900px){.cuota{padding:40px 48px}}
 
   /* Portada: lema, una línea de datos y el botón. En escritorio, el corazón de Kora a la derecha */
