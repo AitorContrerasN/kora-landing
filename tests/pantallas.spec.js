@@ -14,7 +14,10 @@ test('la web cabe y se puede usar en esta pantalla', async ({ page }, info) => {
   const desborde = await page.evaluate(() => {
     const ancho = document.documentElement.clientWidth;
     const fuera = [];
+    // Un carril deslizable (overflow-x auto o scroll) puede tener hijos fuera a propósito.
+    const enCarril = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
     document.querySelectorAll('body *').forEach((el) => {
+      if (enCarril(el)) return;
       const r = el.getBoundingClientRect();
       if (r.width > 0 && (r.right > ancho + 1 || r.left < -1)) {
         fuera.push(`${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''} (${Math.round(r.left)} a ${Math.round(r.right)} px)`);

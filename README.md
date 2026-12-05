@@ -49,6 +49,16 @@ En texto: el diseño del lienzo se convirtió una vez en `index.html`; ese archi
 3. Comprobar que `index.html`, `styles.css` y los `.svg` están en la carpeta.
 4. Si el check de Vercel de un PR sale en rojo con «Authorization required to deploy» o un aviso de que el autor no tiene acceso, abrir **Details** en el PR con la sesión de Vercel de Aitor y autorizar. Si pasa en todos los PR de Yolanda, valorar añadirla al equipo de Vercel (puede requerir plan de pago).
 
+## Versión 3: portada reducida y menos ruido
+
+Estado: **maqueta en local** (rama `v3`, 2026-12-05), sobre la v2.
+- Portada: lema, una línea «Oposiciones de Infantil en Petrer / Enero 2027 · martes · 200 € al mes» y el botón (propuesta 2 de las diez del artefacto, pestaña «Portadas»).
+- Fuera las etiquetas pequeñas encima de los títulos; cada título se explica solo.
+- Voces: tarjetas con una frase literal de cada reseña, carril deslizable en móvil y la reseña completa en ventana.
+- Todos los «Leer más» se abren en una ventana a pantalla completa con X grande (`#modal`), no en desplegable.
+- Tipografía: un solo color secundario (`--tenue`) y títulos de tarjeta en carbón.
+- Próximo grupo: 6 datos cortos. Alto de la página en iPhone 13: 13,6 pantallas.
+
 ## Versión 2: estructura tras la auditoría móvil
 
 Estado: **maqueta en local** (rama `v2-auditoria`, 2026-12-05). Aplica la auditoría de estructura y navegación móvil (informe: https://claude.ai/artifact/R3xXqPrHyWaz8eDVRqfbQP).

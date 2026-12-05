@@ -40,8 +40,9 @@ Archivos:
 - Colores (definidos en `tailwind.input.css`): marfil `#F6F2EB`, oliva `#6B7056`, carbón `#343831`, salvia `#D8DCCF`, lino claro `#ECE6DA`, terracota `#C58C70` (detalles). Secciones vecinas con fondos distintos.
 - Jerarquía de color: carbón para titulares y texto; oliva para la marca (franjas, pestaña abierta, botón secundario en línea); terracota oscuro `#9C5940` solo para el botón de contacto «Hablemos de tu oposición» (y «Enviar mensaje» en el formulario), siempre igual y sobre fondos claros; salvia y arena como fondos; pie en carbón.
 - Fraunces para titulares; DM Sans para texto. Titulares contenidos y proporcionados.
-- Poco texto a la vista: el detalle va en pestañas o en «Leer más».
-- Cada apartado lleva un título pequeño (su nombre) y otro grande.
+- Pocas variantes de letra por apartado: título (Fraunces, carbón), texto (DM Sans, carbón) y texto secundario (DM Sans, color `--tenue`). Los números y datos destacados van en Fraunces carbón. No añadas más colores ni pesos de letra.
+- Poco texto a la vista: el detalle va en pestañas o en un botón que abre el texto en una ventana a pantalla completa (botón con `data-modal` y un `div` oculto con `class="modal-fuente"` y `data-titulo`). Nada de desplegables «Leer más».
+- Cada apartado lleva un solo título que se entienda sin nada más, de 8 palabras como mucho («Próximo grupo: enero de 2027.»). Sin etiqueta pequeña encima que repita lo mismo.
 - Por ahora la web no lleva fotos: no añadas ninguna si la profesora no lo pide.
 - No publicar fotos propias con niñas, niños o personas reconocibles sin autorización por escrito.
 - Los bloques verde oliva llevan una textura de lino muy sutil (`textura-lino.png`). El color no cambia.
@@ -56,8 +57,8 @@ Archivos:
 
 Está pensada para que una maestra que llega desde Instagram al móvil sepa en la primera pantalla cuándo, cuánto y dónde, y pueda escribir en cualquier momento. Respétala salvo que te pidan cambiarla.
 
-- Orden: portada (lema y caja «Próximo grupo» con fecha, horario, lugar y cuota), Para quién, Voces, Próximo grupo, Nosotras, Preparación, Nuestra mirada (manifiesto y tribu), Preguntas, Contacto (formulario primero) y cierre.
-- Si cambia la fecha, el horario, el lugar o la cuota, cámbialo en los tres sitios donde aparece: la caja de la portada, la sección Próximo grupo y la barra fija de abajo en móvil (`#barra`).
+- Orden: portada (lema, una línea con lugar, fecha, día y cuota, y el botón), Para quién, Voces, Próximo grupo, Nosotras, Preparación, Nuestra mirada (manifiesto y tribu), Preguntas, Contacto (formulario primero) y cierre.
+- Si cambia la fecha, el horario, el lugar o la cuota, cámbialo en los tres sitios donde aparece: la línea de datos de la portada, la sección Próximo grupo y la barra fija de abajo en móvil (`#barra`).
 - Un solo botón principal, «Hablemos de tu oposición», que lleva a `#contacto`: en la portada, tras Para quién, tras Voces, en Próximo grupo, tras Preguntas, en el menú y en la barra fija del móvil. No añadas otros botones que compitan; lo secundario va como enlace de texto.
 - Un sitio para cada idea: no repitas en las preguntas frecuentes lo que ya explica otra sección; enlaza a ella.
 - Nada de huecos entre corchetes a la vista en la versión publicada. Los datos pendientes van en comentarios del HTML (`<!-- Pendiente de Kora: … -->`).
