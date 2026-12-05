@@ -1,0 +1,19 @@
+{
+  "name": "kora-landing",
+  "private": true,
+  "description": "Landing de Kora Oposiciones. Este package.json solo sirve para las pruebas de pantalla; la web no se compila con npm.",
+  "scripts": {
+    "servir": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "pantallas": "playwright test",
+    "pantallas:movil": "playwright test --project=iphone-13-safari",
+    "pantallas:instalar": "playwright install webkit",
+    "estilos": "tailwindcss -i tailwind.input.css -o styles.css --minify",
+    "contenido": "playwright test tests/contenido.spec.js --project=iphone-13-safari",
+    "contenido:congelar": "node tests/congelar-contenido.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
