@@ -3,7 +3,7 @@
 Estado: **maqueta publicada**. La página está en Vercel, pero tiene huecos entre corchetes y el formulario no envía nada. No está indexada en buscadores (noindex por meta y por cabecera).
 
 ## Qué es
-Una landing de una sola página para Kora Oposiciones (preparación de oposiciones de Educación Infantil, Comunitat Valenciana, presencial en Petrel). Es un HTML estático: sin framework, sin build y sin backend.
+Una landing de una sola página para Kora Oposiciones (preparación de oposiciones de Educación Infantil, Comunitat Valenciana, presencial en Petrel). Es un HTML estático con Tailwind CSS v4, sin backend. Vercel no compila nada: `styles.css` se genera antes de subir los cambios con `npx @tailwindcss/cli@4 -i tailwind.input.css -o styles.css --minify` (necesita `tailwindcss@4` instalado).
 
 ## De dónde salen y a dónde van los datos
 - El diseño nace en el lienzo de Claude «Kora creatividad versiones», pestaña Web (https://claude.ai/artifact/JX3kbMyHtAuCZ1PeBoxEzg#page-web), archivo `project/Landing.dc.html`.
