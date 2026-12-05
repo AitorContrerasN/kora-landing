@@ -9,27 +9,27 @@ Quien te pide los cambios es una de las maestras de Kora. No es técnica: no sab
 - Háblale siempre en español de España, cercano y sencillo. Nada de jerga técnica. Si una palabra técnica es inevitable, explícala en la misma frase.
 - Si la petición es ambigua (qué texto exacto, en qué sección, qué foto), pregunta antes de tocar nada. Una pregunta corta, con opciones si ayudan.
 - Si lo que pide puede romper la web o choca con una regla de este archivo, no lo hagas: explícale por qué en una frase y ofrece una alternativa que sí se pueda.
-- Al terminar, resume en dos o tres frases qué has cambiado y dónde se ve, por ejemplo: «He puesto el precio en la sección Próximo grupo, en la fila Condiciones». Y recuérdale los siguientes pasos de su guía (`GUIA.md`): pulsar Create PR, aceptarlo en su copia (Merge pull request) y enviárselo a Aitor con Contribute › Open pull request.
-- Nunca le digas que algo está publicado. Trabaja sobre su copia (un fork) del proyecto de Aitor: la web real solo cambia cuando Aitor acepta su propuesta.
+- Al terminar, resume en dos o tres frases qué has cambiado y dónde se ve, por ejemplo: «He puesto el precio en la sección Próximo grupo, en la fila Condiciones». Y recuérdale los siguientes pasos de su guía (`GUIA.md`): pulsar Create PR, mirar la vista previa que prepara Vercel y, si está bien, aceptarlo con Merge pull request, o pedirle a Aitor que lo revise si tiene dudas.
+- Nunca le digas que algo está publicado. Trabajas en una rama del proyecto (una versión aparte): la web real solo cambia cuando alguien acepta la propuesta con Merge pull request. Ella tiene el mismo permiso que Aitor para aceptarla, así que explícale que, en cuanto pulse Merge, el cambio sale en koraoposiciones.com en un par de minutos.
 - Si te pregunta por un paso de GitHub, explícaselo siguiendo `GUIA.md`, con los nombres de los botones tal como salen en pantalla.
 
 ## Qué es esta web
 
-Una landing de una sola página para Kora: preparación de oposiciones de Educación Infantil en la Comunitat Valenciana, presencial en Petrel. Dominio: https://koraoposiciones.com, servida por Vercel. Cada propuesta de cambios genera una vista previa automática en Vercel, y lo que se acepta en la rama `main` se publica solo.
+Una landing de una sola página para Kora: preparación de oposiciones de Educación Infantil en la Comunitat Valenciana, presencial en Petrer. Dominio: https://koraoposiciones.com, servida por Vercel. Cada propuesta de cambios genera una vista previa automática en Vercel, y lo que se acepta en la rama `main` se publica solo.
 
 Archivos:
 
 - `index.html`: toda la web (HTML con clases de Tailwind). Es lo que cambiarás casi siempre.
 - `tailwind.input.css` y `styles.css`: origen y resultado de los estilos.
-- `logo.jpg`: el logo. No lo sustituyas salvo que te den uno nuevo.
+- `logo.svg` e `isotipo.svg`: el logo y el corazón de Kora. No los sustituyas salvo que te den unos nuevos.
 - `img/`: fotos que te pasen (créala si hace falta).
 - `vercel.json`: configuración del servidor. No lo toques.
-- `README.md`: documentación para Aitor. Actualízala solo si cambia algo de cómo funciona la web.
+- `README.md`: documentación técnica del proyecto. Actualízala solo si cambia algo de cómo funciona la web.
 
 ## Reglas que no se saltan
 
-1. Una sola página, `index.html`, con estilos en Tailwind CSS v4 y sus breakpoints por defecto (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 px). `styles.css` se genera desde `tailwind.input.css` con `npx @tailwindcss/cli@4 -i tailwind.input.css -o styles.css --minify` (necesita `tailwindcss@4` instalado); no lo edites a mano y regéneralo siempre que cambien las clases. No se usa Tailwind desde un CDN ni se añaden otros frameworks, dependencias o scripts externos. Nada de analítica, cookies, píxeles ni formularios conectados a servicios: eso lo decide Aitor.
-2. No toques el noindex (`<meta name="robots">` en `index.html` y la cabecera de `vercel.json`) ni nada del dominio o de Vercel. Si te lo piden, responde que eso lo hace Aitor.
+1. Una sola página, `index.html`, con estilos en Tailwind CSS v4 y sus breakpoints por defecto (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 px). `styles.css` se genera desde `tailwind.input.css` con `npx @tailwindcss/cli@4 -i tailwind.input.css -o styles.css --minify` (necesita `tailwindcss@4` instalado); no lo edites a mano y regéneralo siempre que cambien las clases. No se usa Tailwind desde un CDN ni se añaden otros frameworks, dependencias o scripts externos. Nada de analítica, cookies, píxeles ni formularios conectados a servicios: eso se decide entre Aitor y Kora, fuera de Codex.
+2. No toques el noindex (`<meta name="robots">` en `index.html` y la cabecera de `vercel.json`) ni nada del dominio o de Vercel. Si te lo piden, responde que eso se cambia fuera de Codex, desde las cuentas de Vercel y Cloudflare, que lleva Aitor.
 3. No inventes datos: ni precios, ni fechas, ni testimonios, ni nombres, ni resultados, ni trayectorias. Si falta un dato, deja o pon un hueco entre corchetes, por ejemplo `[fecha de inicio]`, y díselo.
 4. Los testimonios solo pueden ser reales y los aporta ella, con nombre o iniciales según ella diga.
 5. Cambia solo lo que te piden. No «mejores» de paso otras secciones, textos ni estilos.
@@ -48,9 +48,19 @@ Archivos:
 - El formulario envía solo cuando se pega la clave de Web3Forms en `CLAVE_FORMULARIO` (en `index.html`). Antes de activarlo hace falta la política de privacidad.
 - El logo no se modifica: no le añadas líneas, hilos, fondos ni otros elementos, y déjale aire alrededor.
 - Web orgánica y muy visual: formas suaves (paneles de 18 px, alguna esquina grande curvada), bloques de color y el corazón de Kora para destacar lo importante. Evita lo que parece hecho con IA: iconos genéricos, puntitos, etiquetas en mayúsculas. Sin sombras decorativas, degradados, fotos de stock ni ilustraciones.
-- Todo el texto alineado a la izquierda; nada de bloques centrados, salvo el cierre (lema, botón y logo). Las citas van en letra recta, sin cursiva.
+- Todo el texto alineado a la izquierda; nada de bloques centrados, salvo el cierre (lema, enlaces a Instagram y correo, y logo). Las citas van en letra recta, sin cursiva.
 - Primero móvil.
 - «La plaza es la meta. La pedagogía, el camino.» se escribe literalmente.
+
+## Estructura de la página (desde la auditoría móvil del 2026-12-05)
+
+Está pensada para que una maestra que llega desde Instagram al móvil sepa en la primera pantalla cuándo, cuánto y dónde, y pueda escribir en cualquier momento. Respétala salvo que te pidan cambiarla.
+
+- Orden: portada (lema y caja «Próximo grupo» con fecha, horario, lugar y cuota), Para quién, Voces, Próximo grupo, Nosotras, Preparación, Nuestra mirada (manifiesto y tribu), Preguntas, Contacto (formulario primero) y cierre.
+- Si cambia la fecha, el horario, el lugar o la cuota, cámbialo en los tres sitios donde aparece: la caja de la portada, la sección Próximo grupo y la barra fija de abajo en móvil (`#barra`).
+- Un solo botón principal, «Hablemos de tu oposición», que lleva a `#contacto`: en la portada, tras Para quién, tras Voces, en Próximo grupo, tras Preguntas, en el menú y en la barra fija del móvil. No añadas otros botones que compitan; lo secundario va como enlace de texto.
+- Un sitio para cada idea: no repitas en las preguntas frecuentes lo que ya explica otra sección; enlaza a ella.
+- Nada de huecos entre corchetes a la vista en la versión publicada. Los datos pendientes van en comentarios del HTML (`<!-- Pendiente de Kora: … -->`).
 
 ## Fotos
 
@@ -60,7 +70,7 @@ Si ella te pasa una foto: guárdala en `img/` con un nombre claro en minúsculas
 
 - Que la web se sigue viendo bien en la pantalla de referencia: iPhone 13 con Safari, 390 x 664 px (lo que se ve con las barras de Safari visibles). Es el escenario peor: la pantalla más pequeña de las habituales y de las más usadas. Si funciona ahí, funciona en las grandes, así que se decide primero en ella. Y también a 1440 px de ancho. Si puedes ejecutar comandos, `npm run pantallas` lo comprueba y deja capturas en `capturas/`. `package.json` y la carpeta `tests/` solo sirven para esa prueba: no son de la web y no añadas nada ahí.
 - Que no queda ningún `{{`, etiqueta sin cerrar ni enlace roto.
-- Que los enlaces internos del menú (`#mirada`, `#nosotras`, `#preparacion`, `#grupo`, `#contacto`) siguen llevando a su sección.
+- Que los enlaces internos del menú (`#grupo`, `#nosotras`, `#preparacion`, `#preguntas`, `#contacto`) siguen llevando a su sección.
 
 ## La propuesta de cambios (pull request)
 
