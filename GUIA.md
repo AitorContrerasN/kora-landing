@@ -24,7 +24,9 @@ Tres palabras que vas a ver (GitHub está en inglés):
 
    Si te responde hablando de la web de Kora, está todo listo.
 
-Tu copia antigua (el fork) ya no hace falta. Puedes dejarla o borrarla; no afecta a la web.
+Tu copia antigua (el fork) ya no hace falta y está desactualizada: no la uses para cambios nuevos, porque podrías devolver la web a una versión anterior. Puedes borrarla; no afecta a la web.
+
+**Si trabajas con Claude (la app de escritorio) en lugar de Codex:** el flujo es el mismo. Pídele que lea `AGENTS.md`, `GUIA.md` y `docs/decisiones.md` del proyecto `AitorContrerasN/kora-landing` y que proponga cada cambio como un PR en una rama de ese proyecto. Para eso Claude necesita tener conectado GitHub; si te dice que no puede crear ramas o PR, avisa a Aitor.
 
 ## Cada vez que quieras cambiar algo
 

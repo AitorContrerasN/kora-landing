@@ -6,7 +6,7 @@ Documentación:
 - [docs/decisiones.md](docs/decisiones.md): qué se ha decidido, por qué, mapa de versiones y lo pendiente. **Empieza por aquí si llegas nuevo.**
 - [docs/auditoria-movil.md](docs/auditoria-movil.md): auditoría de contenidos y navegación móvil.
 - [AGENTS.md](AGENTS.md): reglas para editar la web (Codex y cualquier asistente).
-- [GUIA.md](GUIA.md): guía de Yolanda para cambiar la web con Codex.
+- [GUIA.md](GUIA.md): guía de Yolanda para cambiar la web con su asistente (Codex o Claude).
 
 Antes de dar un cambio por bueno: `npm install`, `npm run pantallas:instalar` (la primera vez) y `npm run pantallas`, que pasa la prueba de pantalla y la de contenido.
 
@@ -159,7 +159,7 @@ Por dónde empezar si falla: si dice que no encuentra WebKit, `npm run pantallas
 
 ## Edición por Kora con Codex (ChatGPT)
 
-Repositorio público en GitHub. Desde el 2026-12-05 Yolanda (`YAGYols`), de Kora, pasa a colaboradora con el mismo peso que Aitor (pendiente: que Aitor le envíe la invitación y ella la acepte): trabaja en ramas de este repositorio, no en un fork, y puede aceptar PR y hacer merge a `main` igual que él. Conecta este repositorio a Codex, Codex lee `AGENTS.md` (reglas, diseño y tono para hablar con alguien no técnico) y abre un PR contra `main` (Create PR). El proyecto de Vercel está conectado a este repositorio desde el 2026-11-30 (rama de producción `main`): cada merge a `main` se publica solo, y cada PR tiene vista previa. Como las ramas están en este repositorio, la vista previa sale sin autorización (la protección de forks de Vercel solo afecta a PR desde forks, como el PR #1, el último que hizo desde su fork). Lo que sigue siendo solo de Aitor son las cuentas: Vercel (scope `aitor17`, plan personal) y Cloudflare (dominio y DNS); Yolanda no tiene acceso a ellas. Sin comprobar: si Vercel llegara a bloquear despliegues porque el autor del commit no es miembro del equipo de Vercel, el aviso saldría en el PR; en ese caso, ver la sección «Por dónde empezar si falla». Guía para ella, en lenguaje llano: `GUIA.md`. Estos tres archivos de documentación no se despliegan (`.vercelignore`).
+Repositorio público en GitHub. Desde el 2026-12-05 Yolanda (`YAGYols`), de Kora, es colaboradora con permiso de escritura y el mismo peso que Aitor (invitación aceptada el 2026-12-05): trabaja en ramas de este repositorio, no en un fork, y puede aceptar PR y hacer merge a `main` igual que él. Conecta este repositorio a Codex, Codex lee `AGENTS.md` (reglas, diseño y tono para hablar con alguien no técnico) y abre un PR contra `main` (Create PR). El proyecto de Vercel está conectado a este repositorio desde el 2026-11-30 (rama de producción `main`): cada merge a `main` se publica solo, y cada PR tiene vista previa. Como las ramas están en este repositorio, la vista previa sale sin autorización (la protección de forks de Vercel solo afecta a PR desde forks, como el PR #1, el último que hizo desde su fork). Lo que sigue siendo solo de Aitor son las cuentas: Vercel (scope `aitor17`, plan personal) y Cloudflare (dominio y DNS); Yolanda no tiene acceso a ellas. Sin comprobar: si Vercel llegara a bloquear despliegues porque el autor del commit no es miembro del equipo de Vercel, el aviso saldría en el PR; en ese caso, ver la sección «Por dónde empezar si falla». Guía para ella, en lenguaje llano: `GUIA.md`. Estos tres archivos de documentación no se despliegan (`.vercelignore`).
 
 Este repositorio está fuera del monorepo de `~/code` (excluido en `~/code/.gitignore`, igual que billar-web).
 

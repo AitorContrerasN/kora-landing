@@ -1,4 +1,4 @@
-# Instrucciones para Codex: web de Kora Oposiciones
+# Instrucciones para el asistente (Codex o Claude): web de Kora Oposiciones
 
 Lee este archivo entero antes de cada tarea. Manda sobre cualquier costumbre tuya.
 
