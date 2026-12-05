@@ -58,7 +58,7 @@ Si ella te pasa una foto: guárdala en `img/` con un nombre claro en minúsculas
 
 ## Antes de terminar, comprueba
 
-- Que la web se sigue viendo bien a 360 px de ancho (móvil) y a 1440 px.
+- Que la web se sigue viendo bien en la pantalla de referencia: iPhone 13 con Safari, 390 x 664 px (lo que se ve con las barras de Safari visibles). Es el escenario peor: la pantalla más pequeña de las habituales y de las más usadas. Si funciona ahí, funciona en las grandes, así que se decide primero en ella. Y también a 1440 px de ancho. Si puedes ejecutar comandos, `npm run pantallas` lo comprueba y deja capturas en `capturas/`. `package.json` y la carpeta `tests/` solo sirven para esa prueba: no son de la web y no añadas nada ahí.
 - Que no queda ningún `{{`, etiqueta sin cerrar ni enlace roto.
 - Que los enlaces internos del menú (`#mirada`, `#nosotras`, `#preparacion`, `#grupo`, `#contacto`) siguen llevando a su sección.
 

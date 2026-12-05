@@ -48,6 +48,47 @@ En texto: el diseño del lienzo se convirtió una vez en `index.html`; ese archi
 2. Redesplegar: hacer push a `main` (se publica solo) o, a mano, `vercel --prod --scope aitor17`.
 3. Comprobar que `index.html` y `logo.jpg` están en la carpeta.
 
+## Pantalla de referencia y pruebas de pantalla
+
+Estado: **real** desde el 2026-12-05. Solo corre en local; Vercel no lo ve (está en `.vercelignore`).
+
+Qué es: un estándar de pantalla para decidir el tamaño y la colocación de los componentes, más una prueba automática que lo comprueba.
+
+Criterio: **escenario peor**. Probamos en la pantalla más pequeña de las habituales, que además es de las más usadas. Si la web funciona en la pequeña, funciona en las grandes; al revés no está garantizado. Por eso se decide primero en móvil y no en escritorio. Matiz: hay iPhone aún más estrechos (iPhone SE y 13 mini, 375 px de ancho), con menos uso; si algún día se quieren cubrir, se añaden como otra pantalla en `playwright.config.js`.
+
+| Referencia | Dispositivo y navegador | Viewport útil (CSS px) | Por qué |
+|---|---|---|---|
+| Móvil, principal | iPhone 13 con Safari (motor WebKit) | 390 x 664 | Uno de los iPhone más usados. 664 px es el alto con las barras de Safari visibles, que es lo mínimo que ve la visitante al llegar: escenario conservador. Pantalla física 390 x 844 a 3x. |
+| Escritorio, secundaria | Safari de escritorio | 1440 x 900 | Comprobación de que el diseño ancho no se rompe. |
+
+Medidas tomadas del perfil `iPhone 13` de Playwright 1.65 (`devices['iPhone 13']`). Cuando la visitante hace scroll, Safari encoge sus barras y la vista crece; por eso se diseña para 664 px y no para el alto de pantalla completo. Regla práctica: lo que tenga que verse sin scroll (propuesta de valor y botón de contacto) cabe en 390 x 664.
+
+De dónde salen y a dónde van los datos: la prueba levanta la web en `http://127.0.0.1:4173` con el servidor de Python, la abre con WebKit simulando cada pantalla y escribe el resultado en `capturas/<pantalla>/` (no se sube a git):
+- `primera-pantalla.png`: lo que se ve sin hacer scroll.
+- `pagina-completa.png`: la página entera.
+- `medidas.txt`: alto total y número de pantallas de scroll.
+- `zonas-tactiles-pequenas.txt`: botones y enlaces de menos de 44 px (mínimo de Apple). Es un aviso, no hace fallar la prueba.
+
+La prueba falla si algo se sale del ancho de la pantalla (scroll horizontal) o si un campo del formulario tiene letra de menos de 16 px (Safari en iPhone hace zoom al tocarlo).
+
+```
+index.html ──servidor local :4173──▶ Playwright + WebKit (iPhone 13 / Safari escritorio) ──▶ capturas/ + resultado en terminal
+```
+En texto: la web local se abre con el motor de Safari en dos tamaños; el resultado sale por la terminal y las capturas quedan en `capturas/`.
+
+De qué depende: Node y npm, `@playwright/test` (dependencia de desarrollo, en `package.json`), el motor WebKit de Playwright (en `~/Library/Caches/ms-playwright/`) y `python3`. No afecta a la web publicada: `package.json` y las pruebas no se despliegan.
+
+Cómo usarlo:
+1. Primera vez en un equipo: `npm install` y `npm run pantallas:instalar`.
+2. `npm run pantallas` (las dos pantallas) o `npm run pantallas:movil` (solo iPhone 13).
+3. Para ver la web a mano: `npm run servir` y abrir http://127.0.0.1:4173. En Chrome, DevTools › modo dispositivo › iPhone 13 da el mismo ancho, pero no el alto con barras de Safari: pon 390 x 664 a mano.
+
+Cómo se ve cuando funciona: `2 passed` en la terminal. Cuando falla: `failed` con la lista de elementos que se salen del ancho o de los campos con letra pequeña.
+
+Por dónde empezar si falla: si dice que no encuentra WebKit, `npm run pantallas:instalar`. Si el puerto 4173 está ocupado, cierra el otro servidor o cambia el puerto en `playwright.config.js`. Si falla por desborde, el mensaje dice qué elemento y en qué píxeles.
+
+Último uso: 2026-12-05, 2 pruebas correctas. Móvil: 11.697 px de alto, 17,6 pantallas de scroll; 4 zonas táctiles pequeñas (enlaces de correo e Instagram de 30 px de alto y las dos casillas del formulario de 22 px).
+
 ## Edición por Kora con Codex (ChatGPT)
 
 Repositorio público en GitHub, sin colaboradores. La persona de Kora trabaja en su propio fork: conecta su fork a Codex, Codex lee `AGENTS.md` (reglas, diseño y tono para hablar con alguien no técnico), ella acepta los cambios en su fork y abre un pull request contra este repositorio (Contribute › Open pull request). Solo Aitor hace el merge a `main`, que despliega en producción. El proyecto de Vercel está conectado a este repositorio desde el 2026-11-30 (rama de producción `main`): cada merge a `main` se publica solo, y cada PR tiene vista previa. Los PR desde forks tienen la protección de forks de Vercel activa, así que su vista previa necesita que Aitor la autorice desde el aviso del PR. Guía para ella, en lenguaje llano: `GUIA.md`. Estos tres archivos de documentación no se despliegan (`.vercelignore`).
