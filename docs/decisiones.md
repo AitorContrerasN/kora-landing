@@ -20,6 +20,13 @@ main (25ac63e, PR #1) ─┐
 ```
 En texto: cada versión se construyó encima de la anterior; la v4 entra en `main` por un PR, y al fusionarlo Vercel publica.
 
+## 2026-12-05 · Yolanda, colaboradora activa
+
+- La v4 está publicada en `main` (PR #2, commit `0def313`), con vista previa y producción de Vercel correctas.
+- Yolanda ya es colaboradora (`write`). Puede trabajar con Codex o con Claude de escritorio: las reglas son las mismas (`AGENTS.md`) y el flujo, el de `GUIA.md` (rama en este repo, PR, vista previa, merge).
+- Su sesión de Claude de escritorio se pone al día con un mensaje inicial que le pasa Aitor: le indica la versión vigente, su papel y qué leer primero.
+- Sin comprobar: si su Claude de escritorio tiene GitHub conectado y puede crear ramas y PR. Si no puede, Yolanda avisa a Aitor.
+
 ## 2026-12-05 · Sesión de trabajo con Claude Code (Aitor)
 
 ### 1. PR #1 de Yolanda y el aviso de Vercel
@@ -30,7 +37,7 @@ En texto: cada versión se construyó encima de la anterior; la v4 entra en `mai
 ### 2. Yolanda pasa a colaboradora con el mismo peso que Aitor
 - **Decisión de Aitor:** Yolanda (`YAGYols`) es colaboradora del repositorio, trabaja en ramas de este repo y puede aceptar PR y fusionar a `main`, igual que Aitor.
 - **Hecho:** `GUIA.md` reescrita para ese flujo (aceptar invitación, Codex conectado a `AitorContrerasN/kora-landing`, Create PR, vista previa, Merge). `AGENTS.md` y el README actualizados.
-- **Pendiente:** la invitación en GitHub la tiene que enviar Aitor (Settings › Collaborators › Add people). Claude no pudo hacerlo: el modo automático bloqueó el cambio de permisos. Hasta que Yolanda la acepte, `GUIA.md` describe un flujo que aún no puede seguir.
+- **Hecho (2026-12-05, tras publicar la v4):** Aitor la invitó y Yolanda aceptó; GitHub la muestra como colaboradora con permiso `write`. Su fork (`YAGYols/kora-landing`) queda desactualizado y no debe usarse: un PR desde él podría devolver la web a la v1.
 - **Sin comprobar:** si el plan de Vercel de Aitor bloquea despliegues cuyo autor de commit no es del equipo de Vercel. Se verá en su primer PR desde una rama del repo.
 - **Se queda solo en Aitor:** cuentas de Vercel (`aitor17`) y Cloudflare.
 
