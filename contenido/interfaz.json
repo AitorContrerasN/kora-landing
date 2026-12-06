@@ -1,14 +1,102 @@
 [
- {"texto": "Oposiciones de Educación InfantilEnero 2027 · martes · 200 € al mes", "motivo": "Línea de datos de la portada (aprobada por Aitor el 2026-12-05). La primera parte es de Kora."},
- {"texto": "Enero 2027200 € al mes", "motivo": "Barra fija de contacto en móvil."},
- {"texto": "Escríbenos por Instagram o a koraoposiciones@gmail.com", "motivo": "Cierre: sustituye al botón que llevaba hacia arriba (auditoría móvil)."},
- {"texto": "Leer la reseña", "motivo": "Botón que abre la reseña completa."},
- {"texto": "Toda nuestra trayectoria", "motivo": "Botón que abre la trayectoria completa de Nosotras."},
- {"texto": "06Aprender en tribu", "motivo": "Pestaña de Nuestro manifiesto; «Aprender en tribu» es de Kora, el número es de la interfaz."},
- {"texto": "¿En qué momento de la preparación estás? (opcional)", "motivo": "Pregunta de Kora con la marca de campo opcional."},
- {"texto": "Es mi primera oposición", "motivo": "Opción de un toque del formulario (aprobada por Aitor el 2026-12-05)."},
- {"texto": "Ya he opositado", "motivo": "Opción de un toque del formulario (aprobada por Aitor el 2026-12-05)."},
- {"texto": "Ya trabajo como maestra", "motivo": "Opción de un toque del formulario (aprobada por Aitor el 2026-12-05)."},
- {"texto": "¿Algo más que quieras contarnos? (opcional)", "motivo": "Campo de texto corto opcional del formulario (aprobado por Aitor el 2026-12-05)."},
- {"texto": "Usaremos tus datos solo para responder a tu consulta.", "motivo": "Primera capa de privacidad bajo el botón (aprobada por Aitor el 2026-12-05; pendiente de validar con quien lleve protección de datos)."}
+  {
+    "texto": "Oposiciones de Educación Infantil 2028Enero 2027 · martes · 200 € al mes",
+    "motivo": "Línea de datos de la portada (aprobada por Aitor el 2026-12-05). La primera parte es de Kora; Kora pidió añadir que son las oposiciones de 2028 (2026-12-05)."
+  },
+  {
+    "texto": "Enero 2027200 € al mes",
+    "motivo": "Barra fija de contacto en móvil."
+  },
+  {
+    "texto": "Toda nuestra trayectoria",
+    "motivo": "Botón que abre la trayectoria completa de Nosotras."
+  },
+  {
+    "texto": "06Aprender en tribu",
+    "motivo": "Pestaña de Nuestro manifiesto; «Aprender en tribu» es de Kora, el número es de la interfaz."
+  },
+  {
+    "texto": "¿En qué momento de la preparación estás? (opcional)",
+    "motivo": "Pregunta de Kora con la marca de campo opcional."
+  },
+  {
+    "texto": "Es mi primera oposición",
+    "motivo": "Opción de un toque del formulario (aprobada por Aitor el 2026-12-05)."
+  },
+  {
+    "texto": "Ya he opositado",
+    "motivo": "Opción de un toque del formulario (aprobada por Aitor el 2026-12-05)."
+  },
+  {
+    "texto": "Ya trabajo como maestra",
+    "motivo": "Opción de un toque del formulario (aprobada por Aitor el 2026-12-05)."
+  },
+  {
+    "texto": "¿Algo más que quieras contarnos? (opcional)",
+    "motivo": "Campo de texto corto opcional del formulario (aprobado por Aitor el 2026-12-05)."
+  },
+  {
+    "texto": "Usaremos tus datos solo para responder a tu consulta.",
+    "motivo": "Primera capa de privacidad bajo el botón (aprobada por Aitor el 2026-12-05; pendiente de validar con quien lleve protección de datos)."
+  },
+  {
+    "texto": "Contigo, hasta el último día de tu oposición 2028.",
+    "motivo": "Subtítulo de Próximo grupo, elegido por Kora el 2026-12-06 (empieza en enero de 2027; oposiciones de 2028)."
+  },
+  {
+    "texto": "Toca la que más se parezca a ti.",
+    "motivo": "Indicación bajo las cinco situaciones de «Para quién» (2026-12-05)."
+  },
+  {
+    "texto": "Un grupo pequeño. Una mirada para cada una.",
+    "motivo": "Título sobre el grupo reducido, elegido por Kora el 2026-12-06."
+  },
+  {
+    "texto": "Elegimos ser pocas para conocerte en profundidad, acompañar tu proceso y cuidar la calidad de lo que aprendemos juntas.",
+    "motivo": "Frase sobre el grupo reducido, reformulada a partir del párrafo de Kora sobre el límite de plazas (petición de Kora, 2026-12-05)."
+  },
+  {
+    "texto": "Nivel",
+    "motivo": "Dato de la ficha del próximo grupo, pedido por Kora el 2026-12-05."
+  },
+  {
+    "texto": "Partimos de cero y construimos juntas tu propuesta",
+    "motivo": "Frase del dato «Nivel», redactada por Claude a petición de Kora (partimos de cero) el 2026-12-05."
+  },
+  {
+    "texto": "Nosotras, tus acompañantes",
+    "motivo": "Título pequeño del apartado Nosotras, redactado por Kora el 2026-12-05."
+  },
+  {
+    "texto": "Compartimos las experiencias de algunas de las opositoras a las que una de nosotras ha acompañado durante estos últimos 6 años.",
+    "motivo": "Texto de Kora modificado por ella el 2026-12-05 («últimos 6 años»)."
+  },
+  {
+    "texto": "De quienes han recorrido este camino.",
+    "motivo": "Título de «Voces y experiencias» modificado por Kora el 2026-12-05."
+  },
+  {
+    "texto": "Paula · MutxamelTestimonio · preparación anterior",
+    "motivo": "Etiqueta corregida: son testimonios (aclarado por Kora el 2026-12-05)."
+  },
+  {
+    "texto": "Leer el testimonio",
+    "motivo": "Etiqueta corregida: son testimonios (aclarado por Kora el 2026-12-05)."
+  },
+  {
+    "texto": "Patri · BenissaTestimonio · preparación anterior",
+    "motivo": "Etiqueta corregida: son testimonios (aclarado por Kora el 2026-12-05)."
+  },
+  {
+    "texto": "Raquel · ElcheTestimonio · preparación anterior",
+    "motivo": "Etiqueta corregida: son testimonios (aclarado por Kora el 2026-12-05)."
+  },
+  {
+    "texto": "@maestras_con_m y @con_mirada_de_maestra fueron dos proyectos colectivos de los que formamos parte.",
+    "motivo": "Kora pidió el 2026-12-06 poner directamente el nombre de las cuentas de Instagram, sin enlaces."
+  },
+  {
+    "texto": "Empezamos en enero 2027.",
+    "motivo": "Kora pidió el 2026-12-06 escribir «enero 2027» sin «de» en el título de Próximo grupo."
+  }
 ]

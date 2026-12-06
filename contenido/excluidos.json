@@ -1,4 +1,162 @@
 [
- {"texto": "Conoce nuestra preparación", "motivo": "Botón secundario de la portada que competía con «Hablemos de tu oposición». Quitado en la v2 por la auditoría móvil (aprobado por Aitor el 2026-12-05)."},
- {"texto": "Porcentaje de aprobados y plazas: [datos pendientes de Kora]", "motivo": "Hueco sin rellenar a la vista. Quitado en la v2; vuelve cuando Kora dé las cifras con fuente y periodo."}
+  {
+    "texto": "Conoce nuestra preparación",
+    "motivo": "Botón secundario de la portada que competía con «Hablemos de tu oposición». Quitado en la v2 por la auditoría móvil (aprobado por Aitor el 2026-12-05)."
+  },
+  {
+    "texto": "Porcentaje de aprobados y plazas: [datos pendientes de Kora]",
+    "motivo": "Hueco sin rellenar a la vista. Quitado en la v2; vuelve cuando Kora dé las cifras con fuente y periodo."
+  },
+  {
+    "texto": "2009 En la escuela pública",
+    "motivo": "Título corto repetido en «Toda nuestra trayectoria». Kora pidió quitarlo el 2026-12-05 y dejar el título largo."
+  },
+  {
+    "texto": "En la escuela pública",
+    "motivo": "Título corto repetido en «Toda nuestra trayectoria». Kora pidió quitarlo el 2026-12-05 y dejar el título largo."
+  },
+  {
+    "texto": "Escuela viva La transformamos desde dentro",
+    "motivo": "Título corto repetido en «Toda nuestra trayectoria». Kora pidió quitarlo el 2026-12-05 y dejar el título largo."
+  },
+  {
+    "texto": "La transformamos desde dentro",
+    "motivo": "Título corto repetido en «Toda nuestra trayectoria». Kora pidió quitarlo el 2026-12-05 y dejar el título largo."
+  },
+  {
+    "texto": "En redes Quizá ya nos conoces",
+    "motivo": "Título corto repetido en «Toda nuestra trayectoria». Kora pidió quitarlo el 2026-12-05 y dejar el título largo."
+  },
+  {
+    "texto": "Quizá ya nos conoces",
+    "motivo": "Título corto repetido en «Toda nuestra trayectoria». Kora pidió quitarlo el 2026-12-05 y dejar el título largo."
+  },
+  {
+    "texto": "Hoy Nace Kora",
+    "motivo": "Título corto repetido en «Toda nuestra trayectoria». Kora pidió quitarlo el 2026-12-05 y dejar el título largo."
+  },
+  {
+    "texto": "Nace Kora",
+    "motivo": "Título corto repetido en «Toda nuestra trayectoria». Kora pidió quitarlo el 2026-12-05 y dejar el título largo."
+  },
+  {
+    "texto": "Más allá de las sesiones presenciales",
+    "motivo": "Kora pidió el 2026-12-05 dejar en la ventana bajo «Ajuste de horario» solo el párrafo sobre el límite de plazas, con un título nuevo."
+  },
+  {
+    "texto": "La preparación incluye el trabajo de planificación, elaboración de contenidos, revisión de producciones y corrección individualizada que realizamos fuera de las sesiones.",
+    "motivo": "Kora pidió el 2026-12-05 dejar en la ventana bajo «Ajuste de horario» solo el párrafo sobre el límite de plazas, con un título nuevo."
+  },
+  {
+    "texto": "Limitamos el número de plazas para disponer del tiempo necesario para conocer cada propuesta en profundidad, acompañar su evolución y preservar la calidad del aprendizaje compartido.",
+    "motivo": "Estaba repetido con la frase del grupo reducido. Kora pidió el 2026-12-05 quitar «Cómo te acompañamos» y reformular la frase, que lo sustituye."
+  },
+  {
+    "texto": "Día y hora de preparación: martes, de 17.30 a 20.30. Si las necesidades del grupo lo requieren, podremos consensuar un ajuste de 15 minutos, estableciendo el horario de 17:45 a 20:45 h.",
+    "motivo": "Kora pidió el 2026-12-05 dejar en «Ajuste de horario» solo la segunda frase; el día y la hora ya están en la ficha del próximo grupo."
+  },
+  {
+    "texto": "Cómo organizamos la formación",
+    "motivo": "Kora pidió el 2026-12-05 quitar entera la ventana «Cómo organizamos la formación»."
+  },
+  {
+    "texto": "Trasladamos nuestro conocimiento pedagógico y nuestra experiencia docente a las exigencias de cada una de las pruebas de la oposición.",
+    "motivo": "Kora pidió el 2026-12-05 quitar entera la ventana «Cómo organizamos la formación»."
+  },
+  {
+    "texto": "Trabajamos para que el temario, la programación, las situaciones de aprendizaje, los supuestos prácticos y la defensa oral no sean piezas independientes, sino diferentes expresiones de una misma identidad docente.",
+    "motivo": "Kora pidió el 2026-12-05 quitar entera la ventana «Cómo organizamos la formación»."
+  },
+  {
+    "texto": "Nuestra formación parte desde cero y se desarrolla a lo largo de más de un curso escolar. Esta temporalización nos permite profundizar en los fundamentos pedagógicos, trasladarlos progresivamente a la práctica educativa y acompañarte en la construcción, revisión y defensa de tu propia propuesta.",
+    "motivo": "Kora pidió el 2026-12-05 quitar entera la ventana «Cómo organizamos la formación»."
+  },
+  {
+    "texto": "Comprender, cuestionar, establecer conexiones, construir criterio y adquirir seguridad requiere tiempo. Por ello, planteamos una formación que contempla estos procesos y no únicamente la elaboración de los documentos necesarios para afrontar la oposición.",
+    "motivo": "Kora pidió el 2026-12-05 quitar entera la ventana «Cómo organizamos la formación»."
+  },
+  {
+    "texto": "Por qué preparamos así",
+    "motivo": "Kora pidió el 2026-12-05 quitar «Por qué preparamos así» y su ventana."
+  },
+  {
+    "texto": "En Kora entendemos que una buena preparación no consiste únicamente en dominar el temario, elaborar una programación o aprender a exponerla ante un tribunal.",
+    "motivo": "Kora pidió el 2026-12-05 quitar «Por qué preparamos así» y su ventana."
+  },
+  {
+    "texto": "Consiste en comprender profundamente la educación para ser capaz de tomar decisiones pedagógicas conscientes, fundamentarlas y defenderlas con rigor, seguridad y autenticidad.",
+    "motivo": "Kora pidió el 2026-12-05 quitar «Por qué preparamos así» y su ventana."
+  },
+  {
+    "texto": "Dedicación",
+    "motivo": "Kora pidió el 2026-12-05 quitar el dato «Dedicación» de la ficha del próximo grupo."
+  },
+  {
+    "texto": "12 horas presenciales al mes",
+    "motivo": "Kora pidió el 2026-12-05 quitar el dato «Dedicación» de la ficha del próximo grupo."
+  },
+  {
+    "texto": "Compartimos las experiencias de algunas de las opositoras a las que una de nosotras ha acompañado durante estos últimos años.",
+    "motivo": "Frase sustituida a petición de Kora el 2026-12-05 por «…durante estos últimos 6 años»."
+  },
+  {
+    "texto": "Quienes han recorrido este camino.",
+    "motivo": "Título sustituido a petición de Kora el 2026-12-05."
+  },
+  {
+    "texto": "Kora nace de una trayectoria compartida que comenzó mucho antes de este proyecto.",
+    "motivo": "Kora redactó el 2026-12-05 la nueva entrada de «Nosotras, tus acompañantes», sin esta frase."
+  },
+  {
+    "texto": "Presencial en Petrer, en grupo reducido.",
+    "motivo": "Kora redactó el 2026-12-05 la nueva entrada de «Nosotras, tus acompañantes», sin esta frase."
+  },
+  {
+    "texto": "Partimos de la vida del aula, de sus posibilidades, sus preguntas, sus contradicciones y su complejidad.",
+    "motivo": "Kora pidió el 2026-12-05 poner en su lugar «Una preparación rigurosa…»."
+  },
+  {
+    "texto": "Leer en detalle",
+    "motivo": "Kora pidió el 2026-12-05 quitar las ventanas «Leer en detalle»; su texto está ahora dentro de cada pestaña."
+  },
+  {
+    "texto": "Paula · MutxamelReseña Google · preparación anterior",
+    "motivo": "Kora aclaró el 2026-12-05 que son testimonios, no reseñas de Google: se corrige la etiqueta."
+  },
+  {
+    "texto": "Patri · BenissaReseña Google · preparación anterior",
+    "motivo": "Kora aclaró el 2026-12-05 que son testimonios, no reseñas de Google: se corrige la etiqueta."
+  },
+  {
+    "texto": "Raquel · ElcheReseña Google · preparación anterior",
+    "motivo": "Kora aclaró el 2026-12-05 que son testimonios, no reseñas de Google: se corrige la etiqueta."
+  },
+  {
+    "texto": "Maestras con M y Con mirada de maestra fueron dos proyectos colectivos de los que formamos parte.",
+    "motivo": "Kora pidió el 2026-12-06 nombrar directamente las cuentas (@maestras_con_m y @con_mirada_de_maestra) en esta frase."
+  },
+  {
+    "texto": "@maestras_con_m@con_mirada_de_maestra",
+    "motivo": "Los dos nombres de cuenta pasan a la frase siguiente, sin enlaces, por petición de Kora (2026-12-06)."
+  },
+  {
+    "texto": "Inicio previsto",
+    "motivo": "Kora pidió el 2026-12-06 quitar «Inicio previsto» y «Duración» de la ficha porque ya los dicen el título y el subtítulo."
+  },
+  {
+    "texto": "Duración",
+    "motivo": "Kora pidió el 2026-12-06 quitar «Inicio previsto» y «Duración» de la ficha porque ya los dicen el título y el subtítulo."
+  },
+  {
+    "texto": "Más de un curso escolar",
+    "motivo": "Kora pidió el 2026-12-06 quitar «Inicio previsto» y «Duración» de la ficha porque ya los dicen el título y el subtítulo."
+  },
+  {
+    "texto": "Enero de 2027",
+    "motivo": "Kora pidió el 2026-12-06 quitar «Inicio previsto» de la ficha: ya lo dice el título «Empezamos en enero 2027»."
+  },
+  {
+    "texto": "Empezamos en enero de 2027.",
+    "motivo": "Kora pidió el 2026-12-06 escribir «Empezamos en enero 2027.» sin «de»."
+  }
 ]
