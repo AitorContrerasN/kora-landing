@@ -50,7 +50,7 @@ Archivos:
 - El formulario envía solo cuando se pega la clave de Web3Forms en `CLAVE_FORMULARIO` (en `index.html`). Antes de activarlo hace falta la política de privacidad.
 - El logo no se modifica: no le añadas líneas, hilos, fondos ni otros elementos, y déjale aire alrededor.
 - Web orgánica y muy visual: formas suaves (paneles de 18 px, alguna esquina grande curvada), bloques de color y el corazón de Kora para destacar lo importante. Evita lo que parece hecho con IA: iconos genéricos, puntitos, etiquetas en mayúsculas. Sin sombras decorativas, degradados, fotos de stock ni ilustraciones.
-- Todo el texto alineado a la izquierda; nada de bloques centrados, salvo el cierre (lema, enlaces a Instagram y correo, y logo). Las citas van en letra recta, sin cursiva.
+- Todo el texto alineado a la izquierda; nada de bloques centrados, salvo el cierre (lema y logo; sin repetir debajo del lema el correo ni Instagram). Las citas van en letra recta, sin cursiva.
 - Primero móvil.
 - «La plaza es la meta. La pedagogía, el camino.» se escribe literalmente.
 
