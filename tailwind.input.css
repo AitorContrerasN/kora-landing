@@ -397,8 +397,4 @@
   .gran strong{font:600 clamp(15px,4.5vw,24px)/1.2 var(--font-titulo);overflow-wrap:break-word}
   .gran::after{content:"↗";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:600 26px/1 var(--font-titulo);color:var(--color-oliva)}
   .gran:hover,.gran:focus-visible{outline:2px solid var(--color-oliva);outline-offset:2px}
-  .momento{margin-top:14px}
-  .momento-q{font-weight:600;margin-bottom:12px}
-  .momento ul{display:flex;flex-wrap:wrap;gap:10px}
-  .momento a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:1px solid var(--color-oliva);border-radius:999px;font-size:16px;text-decoration:none;color:var(--color-carbon)}
-  .momento a:hover,.momento a:focus-visible{background:var(--color-salvia)}
+  .nota-contacto{margin:-6px 0 2px;font-size:var(--t-menor);color:var(--tenue)}
