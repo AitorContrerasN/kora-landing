@@ -398,3 +398,7 @@
   .gran::after{content:"↗";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:600 26px/1 var(--font-titulo);color:var(--color-oliva)}
   .gran:hover,.gran:focus-visible{outline:2px solid var(--color-oliva);outline-offset:2px}
   .nota-contacto{margin:-6px 0 2px;font-size:var(--t-menor);color:var(--tenue)}
+
+  /* Instagram en el cierre */
+  .ig-cierre{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:20px;color:var(--color-oliva-oscuro);font-weight:500;text-decoration:none}
+  .ig-cierre:hover span{text-decoration:underline}
