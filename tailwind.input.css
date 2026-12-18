@@ -388,3 +388,13 @@
   .b9 i::after{content:'';position:absolute;right:-12px;top:50%;width:44px;height:44px;transform:translateY(-50%);background:url(isotipo.svg) center/contain no-repeat}
   .logro-nota{margin-top:28px;text-wrap:balance;font:600 clamp(17px,4.6vw,20px)/1.3 var(--font-titulo);color:var(--color-oliva-oscuro)}
   @media (min-width:1024px){.logro{padding:48px 56px 40px;border-radius:96px var(--radio) var(--radio) var(--radio)}.barras li{grid-template-columns:72px 1fr}.barras i{grid-column:2}.barras strong{grid-row:1/3;align-self:center}.barras span{align-self:end}.barras i{align-self:start}}
+
+  /* Contacto sin formulario */
+  .c-botones{display:grid;gap:14px}
+  .gran{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 52px 22px 22px;border-radius:56px 18px 18px 18px;background:var(--color-salvia);color:var(--color-carbon);text-decoration:none}
+  .gran-2{background:var(--color-marfil);border-radius:18px 18px 18px 56px;border:1px solid color-mix(in srgb,var(--color-oliva) 35%,transparent)}
+  .gran span{font-size:var(--t-menor);color:var(--color-oliva-oscuro)}
+  .gran strong{font:600 clamp(15px,4.5vw,24px)/1.2 var(--font-titulo);overflow-wrap:break-word}
+  .gran::after{content:"↗";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:600 26px/1 var(--font-titulo);color:var(--color-oliva)}
+  .gran:hover,.gran:focus-visible{outline:2px solid var(--color-oliva);outline-offset:2px}
+  .nota-contacto{margin:-6px 0 2px;font-size:var(--t-menor);color:var(--tenue)}
