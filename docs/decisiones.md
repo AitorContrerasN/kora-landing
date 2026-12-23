@@ -20,6 +20,14 @@ main (25ac63e, PR #1) ─┐
 ```
 En texto: cada versión se construyó encima de la anterior; la v4 entra en `main` por un PR, y al fusionarlo Vercel publica.
 
+## 2026-12-23 · Medición y banner de cookies (Aitor)
+
+- **Decisión:** banner propio con el funcionamiento de Cookiebot, sin contratarlo, porque Kora es una web personal y no se quiere gastar dinero.
+- **Decisión:** GTM carga siempre, con el consentimiento denegado por defecto (modo avanzado), igual que en Heru.
+- **Decisión:** pocos eventos con el detalle en parámetros: `page_view`, `contact` y `engagement`.
+- **Estado:** probado en local; GTM publicado y GA4 configurado; la web se publica al aceptar el PR. Detalle en [medicion.md](medicion.md).
+- **Pendiente:** textos legales con los datos del titular. Aitor decide publicar la medición antes y verlos después.
+
 ## 2026-12-05 · Yolanda, colaboradora activa
 
 - La v4 está publicada en `main` (PR #2, commit `0def313`), con vista previa y producción de Vercel correctas.
@@ -91,7 +99,6 @@ Datos que tiene que dar Kora (marcados como `<!-- Pendiente de Kora -->` en `ind
 Decisiones abiertas:
 - Petrer o Petrel y Comunidad o Comunitat Valenciana: la web usa «Petrer» y «Comunidad Valenciana», que es el texto de Kora.
 - Quitar el noindex cuando la web pase a real.
-- Analítica y medición de conversiones (la decide Aitor; hoy no hay ninguna).
 - Prueba A/B de portada: se habló, no se hizo.
 - Pantallas de 375 px (iPhone SE y mini): no cubiertas.
 - Entrada en el vault de Aitor (`decisiones.md` del cliente): no se ha hecho; este archivo es el registro dentro del repo.

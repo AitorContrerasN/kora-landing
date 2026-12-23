@@ -7,7 +7,13 @@ test('la web cabe y se puede usar en esta pantalla', async ({ page }, info) => {
   const carpeta = path.join('capturas', info.project.name);
   fs.mkdirSync(carpeta, { recursive: true });
 
+  // Primero el banner de cookies, que es lo que ve quien llega por primera vez; después, la web sin él.
   await page.goto('/');
+  await page.locator('[data-ck="configurar"]').click();
+  await page.screenshot({ path: path.join(carpeta, 'cookies-configurar.png') });
+  await page.reload();
+  await page.screenshot({ path: path.join(carpeta, 'cookies.png') });
+  await page.locator('[data-ck="rechazar"]').click();
   await page.evaluate(() => document.fonts.ready);
 
   // 1. Sin scroll horizontal: nada se sale del ancho de la pantalla.
