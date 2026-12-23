@@ -1,6 +1,6 @@
 # Medición de la web de Kora
 
-Estado a 2026-12-23: GTM publicado y GA4 configurado. La web empieza a medir en cuanto este cambio llega a `main` y Vercel la publica.
+Estado a 2026-12-23: la web mide desde el 2026-12-23. Ese mismo día se pasa del modo de consentimiento avanzado al **básico**: sin permiso de estadísticas no se envía nada a GA4.
 
 ## Qué es
 
@@ -12,17 +12,17 @@ Un banner de cookies propio, que funciona como Cookiebot sin usarlo ni pagarlo, 
 Visita ─▶ consentimiento por defecto: todo denegado
              │  (si ya respondió otro día, se actualiza aquí)
              ▼
-         carga GTM (siempre) ─▶ GOOGLE - Tag (GA4), sin page_view
+         carga GTM (siempre), sin activar ninguna etiqueta
              │
              ▼
    banner: aceptar / rechazar / configurar
              │
              ├─ 1. gtag('consent','update', …)
-             ├─ 2. dataLayer: cookie_consent_update ─▶ GA4: page_view
-             └─ 3. dataLayer: contact, engagement  ─▶ GA4: mismo nombre
+             ├─ 2. dataLayer: cookie_consent_update ─▶ si hay permiso: GOOGLE - Tag (GA4) y page_view
+             └─ 3. dataLayer: contact, engagement  ─▶ si hay permiso: GA4, mismo nombre
 ```
 
-En texto: la web deniega todo antes de cargar GTM. GTM carga siempre. Cuando la visitante responde, primero se actualiza el consentimiento y después se avisa con `cookie_consent_update`, que GTM envía a GA4 como `page_view`. Desde ahí salen el resto de eventos. Si ya había respondido en otra visita, ocurre lo mismo sin mostrar el banner.
+En texto: la web deniega todo antes de cargar GTM. GTM carga siempre. Cuando la visitante responde, primero se actualiza el consentimiento y después se avisa con `cookie_consent_update`, que GTM envía a GA4 como `page_view` solo si hay permiso de estadísticas. Desde ahí salen el resto de eventos, con la misma condición. Si ya había respondido en otra visita, ocurre lo mismo sin mostrar el banner.
 
 ## Consentimiento
 
@@ -35,12 +35,17 @@ La respuesta se guarda 12 meses en la cookie propia `kora_consent` (identificado
 | Estadísticas | `analytics_storage` |
 | Marketing | `ad_storage`, `ad_user_data`, `ad_personalization` |
 
-- **Si rechaza**, los eventos se envían a GA4 sin cookies ni identificador guardado (modo de consentimiento avanzado). Aparecen con `gcs=G100`; con todo aceptado, `gcs=G111`.
+- **Si rechaza**, no se envía nada a GA4 (modo básico). Los eventos se quedan en el dataLayer. Lo garantizan dos cosas: las dos etiquetas de GTM exigen `analytics_storage` y la web activa `ga-disable-G-4YNG821XB5`, que calla a GA4 si ya estaba cargado cuando se retira el permiso.
+- **Consecuencia:** GA4 solo cuenta a quien acepta. Los datos quedan por debajo de la realidad.
 - **Si no responde**, no sale ningún evento.
 - **Si retira el permiso**, se borran las cookies `_ga`. No se cuenta otra página vista. Si vuelve a aceptar, sí.
 - Para volver a preguntar a todo el mundo (por ejemplo, si se añade una herramienta nueva), se sube `VERSION` en `index.html`.
 
 Diferencias con Cookiebot: no hay registro central de consentimientos ni escaneo automático de cookies.
+
+## Páginas legales
+
+`aviso-legal.html`, `privacidad.html` y `cookies.html`. No cargan GTM ni muestran el banner, para poder leerlas antes de decidir. El enlace `./#preferencias-cookies` abre las preferencias en la web. Si cambia una cookie, un proveedor o la conservación de datos en GA4 (hoy 2 meses los eventos y 14 los datos de usuario), hay que actualizarlas y subir `VERSION`.
 
 ## Eventos
 
@@ -65,7 +70,7 @@ Todos llevan `event_id`. Google lo envía en la petición con el nombre `evnid`.
 | `preparacion` | formacion, temario, programacion, situaciones, supuestos, defensa_oral, correcciones | Abre esa pestaña |
 | `manifiesto` | opositar, infancia, innovacion, coherencia, identidad, tribu | Abre esa pestaña |
 | `faq` | online, horas, nunca_opositado, individual_grupal, programacion_previa, misma_programacion, enfoque_compartido, escuela_viva, pruebas, temario_propio | Abre esa pregunta |
-| `cmp` | accept, deny | Primera respuesta con «Aceptar todas» o «Rechazar todas». Una elección a medida no se cuenta |
+| `cmp` | accept, deny | Primera respuesta con «Aceptar todas» o «Rechazar todas». `deny` se queda en el dataLayer: en modo básico no llega a GA4. Una elección a medida no se cuenta |
 
 Cerrar algo, o pulsar lo que ya está abierto, no cuenta.
 
@@ -74,7 +79,7 @@ Para medir un elemento nuevo basta con un atributo en el HTML: `data-medir="tipo
 ## Dónde está cada cosa
 
 - **Web** (`index.html`): el consentimiento y GTM, en la cabecera; el banner, al empezar el `<body>`; los eventos, en el último script.
-- **GTM** `GTM-PZX7KRMW`, versión «Medición inicial»: etiquetas `GOOGLE - Tag (GA4)` y `GA4 - Eventos`; activador `GA4 - Eventos`; variables `GA4 - ID`, `GA4 - Ajustes configuración`, `GA4 - Parámetros de evento`, `REGEX - Nombre eventos GA4` y cinco `DLV - …`. Detección automática de datos personales desactivada.
+- **GTM** `GTM-PZX7KRMW`, etiquetas `GOOGLE - Tag (GA4)` (activador `CMP - Respuesta`, prioridad 10) y `GA4 - Eventos` (activador `GA4 - Eventos`), las dos con `analytics_storage` obligatorio; variables `GA4 - ID`, `GA4 - Ajustes configuración`, `GA4 - Parámetros de evento`, `REGEX - Nombre eventos GA4` y cinco `DLV - …`. Detección automática de datos personales desactivada.
 - **GA4** `G-4YNG821XB5` (propiedad 571449227): cuatro dimensiones de evento (`contact_method`, `contact_location`, `engagement_type`, `engagement_value`), `contact` como evento clave y medición mejorada desactivada.
 
 Depende de Google (GTM y GA4). Si Google falla o un bloqueador lo impide, la web y el banner siguen funcionando; solo se pierden datos.
@@ -82,7 +87,8 @@ Depende de Google (GTM y GA4). Si Google falla o un bloqueador lo impide, la web
 ## Cómo se ve cuando funciona y cuando falla
 
 - **Funciona:** al responder al banner, GA4 en tiempo real muestra `page_view`, y al pulsar el correo, `contact`. La última vez que entró un dato se ve en GA4, Informes, Tiempo real.
-- **Falla:** GA4 no recibe `page_view`, o recibe `engagement` sin parámetros.
+- **Normal:** si se rechaza, no aparece nada en GA4.
+- **Falla:** tras aceptar, GA4 no recibe `page_view`, o recibe `engagement` sin parámetros.
 
 ## Por dónde empezar si falla
 
@@ -94,4 +100,5 @@ Las vistas previas de Vercel también cargan GTM y envían datos a GA4. Se disti
 
 ## Pendiente
 
-- Textos legales: «Aviso legal» y «Privacidad» del pie no llevan a ninguna página, y el banner no enlaza a una política de cookies. Hacen falta los datos del titular.
+- El titular de los textos legales es provisional (Aitor). Al cambiarlo, actualizar `aviso-legal.html` y `privacidad.html`.
+- Revisión de los textos legales por un profesional.

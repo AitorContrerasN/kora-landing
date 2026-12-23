@@ -160,8 +160,8 @@
     "motivo": "Parte enlazada de la frase pedida por Kora el 2026-12-18; lleva al apartado de contacto."
   },
   {
-    "texto": "Nos ayudan a entender cómo se usa esta web para mejorarla. Tú decides, y puedes cambiar de opinión cuando quieras desde el pie de la página.",
-    "motivo": "Banner de cookies propio (plan de medición aprobado por Aitor el 2026-12-23)."
+    "texto": "Kora usa cookies propias y de Google Analytics para saber cómo se usa esta web y mejorarla. Las de Google solo se activan si las aceptas. Puedes cambiar de opinión cuando quieras. Más información en la política de cookies.",
+    "motivo": "Banner de cookies: informa de quién las usa y enlaza a la política (Aitor, 2026-12-23)."
   },
   {
     "texto": "Aceptar todas",
@@ -222,5 +222,9 @@
   {
     "texto": "Sirven para mostrar anuncios. Ahora no usamos ninguna.",
     "motivo": "Banner de cookies propio (plan de medición aprobado por Aitor el 2026-12-23)."
+  },
+  {
+    "texto": "política de cookies",
+    "motivo": "Enlace del banner a la política de cookies."
   }
 ]

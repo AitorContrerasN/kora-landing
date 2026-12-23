@@ -169,6 +169,6 @@ Este repositorio está fuera del monorepo de `~/code` (excluido en `~/code/.giti
 - Pegar la clave de Web3Forms y publicar la política de privacidad y los textos legales con sus enlaces.
 - Datos de Kora: nombres y foto de las maestras, plazas, respuestas a las dudas de compra, plazo de respuesta, porcentaje de aprobadas.
 - Quitar el noindex (`<meta name="robots">` en `index.html` y `vercel.json`).
-- Textos legales (aviso legal, privacidad y cookies): pendientes de los datos del titular.
+- Titular definitivo en los textos legales (hoy, Aitor) y revisión profesional.
 
 Creado el 2026-11-30.

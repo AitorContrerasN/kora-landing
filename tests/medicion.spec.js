@@ -72,10 +72,14 @@ test('configurar y cambiar de opinión', async ({ page, context }) => {
   c = (await consent(page)).at(-1)[2];
   expect(c.analytics_storage).toBe('denied');
   expect((await context.cookies()).map((x) => x.name)).toEqual(['kora_consent']);
+  // Modo básico: al retirar el permiso, GA4 queda callado; al volver a darlo, se reactiva.
+  const callado = () => page.evaluate(() => window['ga-disable-G-4YNG821XB5']);
+  expect(await callado()).toBe(true);
   // Retirar el permiso no es otra página vista. Volver a darlo, sí.
   expect((await eventos(page, 'cookie_consent_update')).length).toBe(1);
   await pulsar(page, '#abrir-cookies');
   await boton(page, 'aceptar');
+  expect(await callado()).toBe(false);
   const avisos = await eventos(page, 'cookie_consent_update');
   expect(avisos.length).toBe(2);
   // El segundo aviso limpia los parámetros del evento anterior: GTM los recuerda si no.

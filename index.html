@@ -9,7 +9,7 @@
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
 window.koraConsent=(function(){
-var NOMBRE='kora_consent',VERSION=1;
+var NOMBRE='kora_consent',VERSION=2;
 function senales(c){var s=function(v){return v?'granted':'denied'};return{
 functionality_storage:s(c.preferencias),personalization_storage:s(c.preferencias),
 analytics_storage:s(c.estadisticas),
@@ -46,8 +46,7 @@ if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/[?&]gtm=1/.test(locat
 <body>
 <dialog id="cookies" class="ck" aria-labelledby="ck-titulo">
 <h2 id="ck-titulo" tabindex="-1" autofocus>Cookies</h2>
-<p>Nos ayudan a entender cómo se usa esta web para mejorarla. Tú decides, y puedes cambiar de opinión cuando quieras desde el pie de la página.</p>
-<!-- Pendiente: enlace a la política de cookies cuando exista. -->
+<p>Kora usa cookies propias y de Google Analytics para saber cómo se usa esta web y mejorarla. Las de Google solo se activan si las aceptas. Puedes cambiar de opinión cuando quieras. Más información en la <a href="cookies.html">política de cookies</a>.</p>
 <ul id="ck-ajustes" hidden><li><div><strong>Necesarias</strong><p>Guardan tu respuesta a este aviso.</p></div><span class="ck-siempre">Siempre activas</span></li><li><div><label for="ck-preferencias">Preferencias</label><p>Recuerdan cómo prefieres ver la web. Ahora no usamos ninguna.</p></div><input type="checkbox" id="ck-preferencias" name="preferencias"></li><li><div><label for="ck-estadisticas">Estadísticas</label><p>Cuentan las visitas y qué partes de la web se consultan, con Google Analytics.</p></div><input type="checkbox" id="ck-estadisticas" name="estadisticas"></li><li><div><label for="ck-marketing">Marketing</label><p>Sirven para mostrar anuncios. Ahora no usamos ninguna.</p></div><input type="checkbox" id="ck-marketing" name="marketing"></li></ul>
 <div class="ck-botones"><button type="button" class="boton" data-ck="aceptar">Aceptar todas</button><button type="button" class="boton" data-ck="rechazar">Rechazar todas</button><button type="button" class="boton boton-linea" data-ck="guardar" hidden>Guardar mi elección</button><button type="button" class="ck-config" data-ck="configurar">Configurar</button></div>
 </dialog>
@@ -82,7 +81,7 @@ if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/[?&]gtm=1/.test(locat
 <footer class="pie menor"><div class="contenedor flex flex-col gap-2 py-8 lg:flex-row lg:items-center lg:justify-between">
 <p>Kora Oposiciones · Petrer, Comunidad Valenciana</p>
 <p class="flex flex-wrap gap-x-6"><a href="https://www.koraoposiciones.com" class="inline-flex min-h-12 items-center">koraoposiciones.com</a></p>
-<p>Aviso legal · Privacidad · <button type="button" id="abrir-cookies" class="ck-abrir">Cookies</button></p></div></footer>
+<p><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <button type="button" id="abrir-cookies" class="ck-abrir">Cookies</button></p></div></footer>
 <dialog id="modal" class="modal" aria-labelledby="modal-titulo"><div class="modal-cab"><button type="button" class="modal-x" aria-label="Cerrar">×</button></div><div class="modal-cuerpo"><h2 id="modal-titulo"></h2><div id="modal-texto" class="texto"></div></div></dialog>
 <div id="barra" class="barra" aria-hidden="true"><p><strong>Enero 2027</strong><span>200 € al mes</span></p><a href="#contacto" data-medir="cta:barra" class="boton boton-accion" tabindex="-1">Hablemos de tu oposición</a></div>
 <button type="button" id="cookies-flotante" class="ck-flotante" aria-label="Cambiar mis cookies" title="Cambiar mis cookies" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 3.6 3.6 0 0 1-4.4-3.6A3.9 3.9 0 0 1 12 3Z"/><path d="M8.6 9.6h.01M8 14.6h.01M12.4 12.6h.01M14.6 16.6h.01" stroke-width="2.6"/></svg></button>
@@ -189,6 +188,8 @@ if(!/^_ga(_|$)/.test(n))return;var fin='=; path=/; max-age=0';document.cookie=n+
 for(var i=0;i<h.length-1;i++)document.cookie=n+fin+'; domain=.'+h.slice(i).join('.')})}
 function responder(c,valor){var antes=koraConsent.leer();
 c.id=antes?antes.id:idEvento();c=koraConsent.guardar(c);
+/* Modo básico: sin permiso, GA4 no envía nada. Las etiquetas de GTM ya lo exigen; esto calla además a GA4 si ya estaba cargado y se retira el permiso. */
+window['ga-disable-G-4YNG821XB5']=!c.estadisticas;
 gtag('consent','update',koraConsent.senales(c));
 if(!c.estadisticas)borrarGA();
 /* Un cookie_consent_update por página: es el page_view. Se repite solo si las estadísticas pasan de no a sí. */
@@ -210,6 +211,8 @@ flotante.addEventListener('click',preferencias);
 document.getElementById('abrir-cookies').addEventListener('click',preferencias);
 
 if(koraConsent.leer()){avisar();observar()}
+/* Enlace «Cambiar mis cookies» de la política de cookies. */
+if(location.hash==='#preferencias-cookies')preferencias();
 })();
 </script>
 </body>
