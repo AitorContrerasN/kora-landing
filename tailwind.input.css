@@ -193,7 +193,7 @@
 
   /* Contacto: en móvil, formulario justo después del titular */
   .contacto{display:grid;gap:24px}
-  @media (min-width:1024px){.contacto{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:64px;align-items:start}.c-intro{grid-column:1;grid-row:1}.c-directo{grid-column:1;grid-row:2}.c-form{grid-column:2;grid-row:1 / span 2}}
+  @media (min-width:1024px){.contacto{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:64px;align-items:start}.c-intro{grid-column:1;grid-row:1}.c-reserva{grid-column:1;grid-row:2}.c-directo{grid-column:1;grid-row:3}.c-form{grid-column:2;grid-row:1 / span 3}}
   .c-directo{margin-top:0}
   .opciones{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
   .opciones legend{font-weight:500;font-size:var(--t-menor);margin-bottom:6px;padding:0}
