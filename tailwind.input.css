@@ -193,7 +193,7 @@
 
   /* Contacto: en móvil, formulario justo después del titular */
   .contacto{display:grid;gap:24px}
-  @media (min-width:1024px){.contacto{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:64px;align-items:start}.c-intro{grid-column:1;grid-row:1}.c-directo{grid-column:1;grid-row:2}.c-form{grid-column:2;grid-row:1 / span 2}}
+  @media (min-width:1024px){.contacto{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:64px;align-items:start}.c-intro{grid-column:1;grid-row:1}.c-reserva{grid-column:1;grid-row:2}.c-directo{grid-column:1;grid-row:3}.c-form{grid-column:2;grid-row:1 / span 3}}
   .c-directo{margin-top:0}
   .opciones{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
   .opciones legend{font-weight:500;font-size:var(--t-menor);margin-bottom:6px;padding:0}
@@ -401,6 +401,7 @@
   .gran::after{content:"↗";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:600 26px/1 var(--font-titulo);color:var(--color-oliva)}
   .gran:hover,.gran:focus-visible{outline:2px solid var(--color-oliva);outline-offset:2px}
   .nota-contacto{margin:-6px 0 2px;font-size:var(--t-menor);color:var(--tenue)}
+  .pasos-titulo{font-family:var(--font-display,inherit);font-weight:600;font-size:1.25rem;margin-bottom:14px}.pasos ol{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:14px}.pasos li{counter-increment:p;position:relative;padding-left:48px;min-height:34px;display:flex;align-items:center;line-height:1.4;font-weight:500}.pasos li::before{content:counter(p);position:absolute;left:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:2px solid var(--color-oliva);display:grid;place-items:center;font-weight:700;color:var(--color-oliva-oscuro)}.pasos-nota{margin-top:18px;background:var(--color-salvia);border-radius:56px 18px 18px 18px;padding:16px 22px 16px 28px;font-weight:500}
 
   /* Instagram en el cierre */
   .ig-cierre{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:var(--color-oliva-oscuro);font-weight:500;text-decoration:none}
