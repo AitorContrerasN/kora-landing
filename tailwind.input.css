@@ -401,6 +401,11 @@
   .gran::after{content:"↗";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:600 26px/1 var(--font-titulo);color:var(--color-oliva)}
   .gran:hover,.gran:focus-visible{outline:2px solid var(--color-oliva);outline-offset:2px}
   .nota-contacto{margin:-6px 0 2px;font-size:var(--t-menor);color:var(--tenue)}
+  .reserva ul{display:flex;flex-direction:column;gap:12px}
+  .reserva li{position:relative;padding-left:44px;line-height:1.5}
+  .reserva li::before{content:'';position:absolute;left:0;top:-.05em;width:28px;height:28px;background:url(isotipo.svg) center/contain no-repeat}
+  .reserva strong{font-weight:700}
+  .reserva-cierre{margin-top:18px;background:var(--color-salvia);border-radius:56px 18px 18px 18px;padding:20px 22px 20px 28px;font-weight:500;line-height:1.5}
 
   /* Instagram en el cierre */
   .ig-cierre{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:var(--color-oliva-oscuro);font-weight:500;text-decoration:none}
