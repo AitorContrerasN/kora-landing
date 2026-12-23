@@ -20,6 +20,7 @@ Una landing de una sola página para Kora: preparación de oposiciones de Educac
 Archivos:
 
 - `index.html`: toda la web (HTML con clases de Tailwind). Es lo que cambiarás casi siempre.
+- `aviso-legal.html`, `privacidad.html` y `cookies.html`: textos legales. Los lleva Aitor; no los cambies.
 - `tailwind.input.css` y `styles.css`: origen y resultado de los estilos.
 - `logo.svg` e `isotipo.svg`: el logo y el corazón de Kora. No los sustituyas salvo que te den unos nuevos.
 - `img/`: fotos que te pasen (créala si hace falta).
@@ -28,7 +29,7 @@ Archivos:
 
 ## Reglas que no se saltan
 
-1. Una sola página, `index.html`, con estilos en Tailwind CSS v4 y sus breakpoints por defecto (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 px). `styles.css` se genera desde `tailwind.input.css` con `npx @tailwindcss/cli@4 -i tailwind.input.css -o styles.css --minify` (necesita `tailwindcss@4` instalado); no lo edites a mano y regéneralo siempre que cambien las clases. No se usa Tailwind desde un CDN ni se añaden otros frameworks, dependencias o scripts externos. La medición (banner de cookies, GTM y los atributos `data-medir`, `data-contacto` y `data-modulo`) la lleva Aitor y está explicada en `docs/medicion.md`: no la quites ni la cambies, y conserva esos atributos si mueves o reescribes un elemento. No añadas otras analíticas, cookies, píxeles ni formularios conectados a servicios: eso se decide entre Aitor y Kora, fuera de Codex.
+1. Una sola página, `index.html` (más las tres páginas legales), con estilos en Tailwind CSS v4 y sus breakpoints por defecto (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 px). `styles.css` se genera desde `tailwind.input.css` con `npx @tailwindcss/cli@4 -i tailwind.input.css -o styles.css --minify` (necesita `tailwindcss@4` instalado); no lo edites a mano y regéneralo siempre que cambien las clases. No se usa Tailwind desde un CDN ni se añaden otros frameworks, dependencias o scripts externos. La medición (banner de cookies, GTM y los atributos `data-medir`, `data-contacto` y `data-modulo`) la lleva Aitor y está explicada en `docs/medicion.md`: no la quites ni la cambies, y conserva esos atributos si mueves o reescribes un elemento. No añadas otras analíticas, cookies, píxeles ni formularios conectados a servicios: eso se decide entre Aitor y Kora, fuera de Codex.
 2. No toques el noindex (`<meta name="robots">` en `index.html` y la cabecera de `vercel.json`) ni nada del dominio o de Vercel. Si te lo piden, responde que eso se cambia fuera de Codex, desde las cuentas de Vercel y Cloudflare, que lleva Aitor.
 3. No inventes datos: ni precios, ni fechas, ni testimonios, ni nombres, ni resultados, ni trayectorias. Si falta un dato, deja o pon un hueco entre corchetes, por ejemplo `[fecha de inicio]`, y díselo.
 4. Los testimonios solo pueden ser reales y los aporta ella, con nombre o iniciales según ella diga.

@@ -23,10 +23,11 @@ En texto: cada versión se construyó encima de la anterior; la v4 entra en `mai
 ## 2026-12-23 · Medición y banner de cookies (Aitor)
 
 - **Decisión:** banner propio con el funcionamiento de Cookiebot, sin contratarlo, porque Kora es una web personal y no se quiere gastar dinero.
-- **Decisión:** GTM carga siempre, con el consentimiento denegado por defecto (modo avanzado), igual que en Heru.
+- **Decisión:** GTM carga siempre, con el consentimiento denegado por defecto. Empezó en modo avanzado, como Heru; el mismo día Aitor lo cambia a **modo básico**: sin permiso no se envía nada a GA4.
 - **Decisión:** pocos eventos con el detalle en parámetros: `page_view`, `contact` y `engagement`.
-- **Estado:** probado en local; GTM publicado y GA4 configurado; la web se publica al aceptar el PR. Detalle en [medicion.md](medicion.md).
-- **Pendiente:** textos legales con los datos del titular. Aitor decide publicar la medición antes y verlos después.
+- **Estado:** publicado con el PR #8 en modo avanzado; el modo básico y las páginas legales van en el PR siguiente. Detalle en [medicion.md](medicion.md).
+- **Decisión:** el titular de los textos legales es, de momento, Aitor, con domicilio en Genion Lab.
+- **Pendiente:** titular definitivo, permiso de Genion Lab para usar su dirección y revisión profesional de los textos.
 
 ## 2026-12-05 · Yolanda, colaboradora activa
 

@@ -2,6 +2,9 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./index.html";
+@source "./aviso-legal.html";
+@source "./privacidad.html";
+@source "./cookies.html";
 
 /* Tokens de marca */
 @theme {
@@ -427,3 +430,18 @@
   .ck-flotante[hidden]{display:none}
   @media (max-width:1023px){.barra-ver~.ck-flotante{bottom:calc(81px + env(safe-area-inset-bottom,0px))}}
   @media (max-width:1279px){.pie{padding-bottom:64px}} /* hueco para el botón flotante */
+
+  /* Páginas legales: aviso-legal.html, privacidad.html y cookies.html */
+  .legal-cab{border-bottom:1px solid var(--linea)}
+  .legal-cab>div{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+  .legal{max-width:660px}
+  .legal-fecha{margin-top:12px;color:var(--tenue)}
+  .legal h2{margin-top:40px;font-size:var(--t-h3)}
+  .legal h3{margin-top:22px;font-size:19px}
+  .legal h2+*,.legal h3+*{margin-top:10px}
+  .legal p+p,.legal p+ul,.legal ul+p{margin-top:12px}
+  .legal ul{display:flex;flex-direction:column;gap:8px;padding-left:20px;list-style:disc}
+  .legal strong{font-weight:600}
+  .legal a:not(.boton){text-decoration:underline}
+  .legal li,.legal p{overflow-wrap:anywhere}
+  .pie p a{display:inline-flex;min-height:44px;align-items:center}
