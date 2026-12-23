@@ -16,7 +16,8 @@ Una landing de una sola página para Kora Oposiciones (preparación de oposicion
 ## De dónde salen y a dónde van los datos
 - El diseño nace en el lienzo de Claude «Kora creatividad versiones», pestaña Web (https://claude.ai/artifact/JX3kbMyHtAuCZ1PeBoxEzg#page-web), archivo `project/Landing.dc.html`.
 - `index.html` se generó desde ese archivo con un script que despliega los bucles (método, grupo, preguntas, testimonios) en HTML fijo. Desde ahora la fuente de verdad es `index.html`: si cambias el lienzo, no se actualiza solo.
-- Formulario: envía a Web3Forms (`api.web3forms.com`) solo cuando se pega la clave en `CLAVE_FORMULARIO` (script de `index.html`). Hoy la clave está vacía: no envía nada y avisa a la visitante de que escriba por correo o Instagram. No hay analítica ni cookies.
+- Formulario: envía a Web3Forms (`api.web3forms.com`) solo cuando se pega la clave en `CLAVE_FORMULARIO` (script de `index.html`). Hoy la clave está vacía: no envía nada y avisa a la visitante de que escriba por correo o Instagram.
+- Medición: banner de cookies propio, GTM y GA4. Todo está explicado en [docs/medicion.md](docs/medicion.md).
 
 ## Dónde corre
 Vercel, cuenta personal (scope `aitor17`), proyecto `kora-landing`. Sitio estático servido por la CDN de Vercel.
@@ -168,6 +169,6 @@ Este repositorio está fuera del monorepo de `~/code` (excluido en `~/code/.giti
 - Pegar la clave de Web3Forms y publicar la política de privacidad y los textos legales con sus enlaces.
 - Datos de Kora: nombres y foto de las maestras, plazas, respuestas a las dudas de compra, plazo de respuesta, porcentaje de aprobadas.
 - Quitar el noindex (`<meta name="robots">` en `index.html` y `vercel.json`).
-- Dominio propio y analítica, si procede.
+- Textos legales (aviso legal, privacidad y cookies): pendientes de los datos del titular.
 
 Creado el 2026-11-30.
