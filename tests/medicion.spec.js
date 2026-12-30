@@ -151,3 +151,34 @@ test('cada sección cuenta una vez al recorrer la página', async ({ page }) => 
   const vistos = (await eventos(page, 'engagement')).filter((e) => e.engagement_type === 'modulo').map((e) => e.engagement_value);
   expect(vistos.sort()).toEqual(['contacto', 'grupo', 'mirada', 'nosotras', 'para_quien', 'preguntas', 'preparacion', 'voces']);
 });
+
+test('formulario: inicio, errores y envío confirmado, sin datos personales', async ({ page }) => {
+  // Web3Forms simulado: primero falla y luego acepta. Ninguna prueba envía nada de verdad.
+  const respuestas = [false, true];
+  let envios = 0;
+  await page.route('https://api.web3forms.com/**', (r) => r.fulfill({ json: { success: respuestas[envios++] }, headers: { 'Access-Control-Allow-Origin': '*' } }));
+  await page.goto('/');
+  await boton(page, 'aceptar');
+  const enviar = page.locator('#formulario [type=submit]');
+  const medidos = async () => (await leer(page)).filter((e) => e.engagement_type === 'formulario' || e.contact_method === 'formulario')
+    .map((e) => (e.event === 'contact' ? `contact:${e.contact_location}` : e.engagement_value));
+
+  await enviar.click();
+  expect(await medidos()).toEqual(['error_validacion']);
+  await page.locator('#c-nombre').fill('Persona Prueba');
+  await page.locator('#c-email').fill('persona@example.com');
+  await page.locator('#c-tel').fill('600000000');
+  await page.locator('#c-msg').fill('Mensaje secreto');
+  await page.locator('#c-priv').check();
+  await enviar.click();
+  await expect(page.locator('#aviso')).toContainText('No se ha podido enviar');
+  expect(await medidos()).toEqual(['error_validacion', 'inicio', 'error_envio']);
+  await enviar.click();
+  await expect(page.locator('#gracias')).toBeVisible();
+  expect(await medidos()).toEqual(['error_validacion', 'inicio', 'error_envio', 'contact:contacto']);
+  expect(envios).toBe(2);
+  const contacto = (await eventos(page, 'contact'))[0];
+  expect(contacto.engagement_type).toBeUndefined();
+  expect(contacto.event_id).toBeTruthy();
+  expect(JSON.stringify(await leer(page))).not.toMatch(/Persona|persona@|600000000|secreto/);
+});

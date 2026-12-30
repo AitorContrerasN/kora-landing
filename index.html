@@ -123,16 +123,18 @@ function revisar(c){var t='';if(c.validity.valueMissing)t=c.type==='checkbox'?'m
 c.setAttribute('aria-invalid',t?'true':'false');document.getElementById(c.id+'-e').textContent=t;return !t}
 var obligatorios=[].slice.call(form.querySelectorAll('[required]'));
 obligatorios.forEach(function(c){c.addEventListener(c.type==='checkbox'?'change':'input',function(){if(c.hasAttribute('aria-invalid'))revisar(c)})});
+/* Solo avisa de qué ha pasado, sin ningún dato de la persona. Lo recoge el script de medición. */
+function avisarMedicion(estado){document.dispatchEvent(new CustomEvent('kora:formulario',{detail:estado}))}
 form.addEventListener('submit',function(e){e.preventDefault();aviso.textContent='';
 var mal=obligatorios.filter(function(c){return !revisar(c)});
-if(mal.length){mal[0].focus();return}
+if(mal.length){avisarMedicion('error_validacion');mal[0].focus();return}
 if(!CLAVE_FORMULARIO){aviso.textContent='Tu solicitud todavía no se ha enviado: este formulario aún no está activo. Puedes escribirnos a kora.oposiciones@gmail.com o por Instagram, en @kora.oposiciones.';return}
 var boton=form.querySelector('[type=submit]'),datos=new FormData(form);
 datos.append('access_key',CLAVE_FORMULARIO);datos.append('subject','Nuevo mensaje desde la web de Kora');
 boton.disabled=true;aviso.textContent='Enviando…';
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:datos})
-.then(function(r){return r.json()}).then(function(r){if(!r.success)throw 0;form.reset();aviso.textContent='';form.hidden=true;var g=document.getElementById('gracias');g.hidden=false;g.focus()})
-.catch(function(){aviso.textContent='No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a kora.oposiciones@gmail.com.'})
+.then(function(r){return r.json()}).then(function(r){if(!r.success)throw 0;avisarMedicion('enviado');form.reset();aviso.textContent='';form.hidden=true;var g=document.getElementById('gracias');g.hidden=false;g.focus()})
+.catch(function(){avisarMedicion('error_envio');aviso.textContent='No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a kora.oposiciones@gmail.com.'})
 .then(function(){boton.disabled=false})});
 
 /* Pestañas */
@@ -208,6 +210,11 @@ if(c){var x=c.dataset.contacto.split(':');track('contact',{contact_method:x[0],c
 var m=e.target.closest('[data-medir]');if(!m)return;
 if(m.getAttribute('aria-expanded')==='true'||(m.tagName==='SUMMARY'&&m.parentElement.open))return;
 var y=m.dataset.medir.split(':');engagement(y[0],y[1])},true);
+
+/* Formulario: el envío confirmado es un contact; el inicio y los errores, engagement. Nunca se manda lo que se escribe. */
+document.getElementById('formulario').addEventListener('input',function(){engagement('formulario','inicio')},{once:true});
+document.addEventListener('kora:formulario',function(e){
+if(e.detail==='enviado')track('contact',{contact_method:'formulario',contact_location:'contacto'});else engagement('formulario',e.detail)});
 
 /* Banner */
 var d=document.getElementById('cookies'),flotante=document.getElementById('cookies-flotante'),ajustes=document.getElementById('ck-ajustes'),

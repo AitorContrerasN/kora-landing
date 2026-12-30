@@ -1,6 +1,6 @@
 # Kora · landing (maqueta)
 
-Estado: **maqueta publicada**. Versión vigente: **v4** (2026-12-05). El formulario no envía nada hasta que se pegue la clave de Web3Forms y no está indexada en buscadores (noindex por meta y por cabecera).
+Estado: **maqueta publicada**. Versión vigente: **v4** (2026-12-05). El formulario envía con Web3Forms desde el 2026-12-23. La web no está indexada en buscadores (noindex por meta y por cabecera).
 
 Documentación:
 - [docs/decisiones.md](docs/decisiones.md): qué se ha decidido, por qué, mapa de versiones y lo pendiente. **Empieza por aquí si llegas nuevo.**
@@ -16,7 +16,7 @@ Una landing de una sola página para Kora Oposiciones (preparación de oposicion
 ## De dónde salen y a dónde van los datos
 - El diseño nace en el lienzo de Claude «Kora creatividad versiones», pestaña Web (https://claude.ai/artifact/JX3kbMyHtAuCZ1PeBoxEzg#page-web), archivo `project/Landing.dc.html`.
 - `index.html` se generó desde ese archivo con un script que despliega los bucles (método, grupo, preguntas, testimonios) en HTML fijo. Desde ahora la fuente de verdad es `index.html`: si cambias el lienzo, no se actualiza solo.
-- Formulario: envía a Web3Forms (`api.web3forms.com`) solo cuando se pega la clave en `CLAVE_FORMULARIO` (script de `index.html`). Hoy la clave está vacía: no envía nada y avisa a la visitante de que escriba por correo o Instagram.
+- Formulario: envía a Web3Forms (`api.web3forms.com`) con la clave de `CLAVE_FORMULARIO` (script de `index.html`), activa desde el 2026-12-23. Sin clave no envía nada y avisa a la visitante de que escriba por correo o Instagram. Medición en `docs/medicion.md`.
 - Medición: banner de cookies propio, GTM y GA4. Todo está explicado en [docs/medicion.md](docs/medicion.md).
 
 ## Dónde corre
@@ -113,7 +113,7 @@ Qué cambia frente a la v1, medido en iPhone 13 con Safari:
 - Sin el hueco «[datos pendientes de Kora]».
 - Alto de la página: de 17,6 a 15,4 pantallas.
 
-Pendiente de datos de Kora (están como comentarios `Pendiente` en `index.html`): clave de Web3Forms, política de privacidad y páginas legales con sus enlaces, nombres y foto de las maestras, número de plazas, respuestas a las dudas de compra (plazas, matrícula, coste total, lengua, convocatoria, cómo se reserva), plazo de respuesta y si atienden por WhatsApp, porcentaje de aprobadas.
+Pendiente de datos de Kora (están como comentarios `Pendiente` en `index.html`): nombres y foto de las maestras, número de plazas, respuestas a las dudas de compra (plazas, matrícula, coste total, lengua, convocatoria, cómo se reserva), plazo de respuesta y si atienden por WhatsApp, porcentaje de aprobadas.
 
 Cómo se generó: el script `docs/historial/build_v2.py` reordenó y recortó el `index.html` de la v1 reutilizando los textos de Kora tal cual; a partir de aquí la fuente de verdad vuelve a ser `index.html`.
 
@@ -166,7 +166,6 @@ Este repositorio está fuera del monorepo de `~/code` (excluido en `~/code/.giti
 
 ## Pendiente antes de pasarla a real
 - Lista completa y actualizada en `docs/decisiones.md`, sección «Lo que no se ha tratado o queda pendiente».
-- Pegar la clave de Web3Forms y publicar la política de privacidad y los textos legales con sus enlaces.
 - Datos de Kora: nombres y foto de las maestras, plazas, respuestas a las dudas de compra, plazo de respuesta, porcentaje de aprobadas.
 - Quitar el noindex (`<meta name="robots">` en `index.html` y `vercel.json`).
 - Titular definitivo en los textos legales (hoy, Aitor) y revisión profesional.
