@@ -1,4 +1,6 @@
 {
+  "regions": ["cdg1"],
+  "functions": { "api/contacto.js": { "maxDuration": 20 } },
   "redirects": [
     {
       "source": "/(.*)",

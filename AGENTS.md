@@ -24,6 +24,7 @@ Archivos:
 - `tailwind.input.css` y `styles.css`: origen y resultado de los estilos.
 - `logo.svg` e `isotipo.svg`: el logo y el corazón de Kora. No los sustituyas salvo que te den unos nuevos.
 - `img/`: fotos que te pasen (créala si hace falta).
+- `api/contacto.js`: envía el formulario por correo. Lo lleva Aitor; no lo toques.
 - `vercel.json`: configuración del servidor. No lo toques.
 - `README.md`: documentación técnica del proyecto. Actualízala solo si cambia algo de cómo funciona la web.
 
@@ -48,7 +49,7 @@ Archivos:
 - Por ahora la web no lleva fotos: no añadas ninguna si la profesora no lo pide.
 - No publicar fotos propias con niñas, niños o personas reconocibles sin autorización por escrito.
 - Los bloques verde oliva llevan una textura de lino muy sutil (`textura-lino.png`). El color no cambia.
-- El formulario está activo y envía con Web3Forms (`CLAVE_FORMULARIO`, en `index.html`). No añadas, quites ni cambies campos sin avisar a Aitor: la política de privacidad los enumera.
+- El formulario envía al Gmail de Kora con `api/contacto.js` (explicado en `docs/formulario.md`). No toques ese archivo. No añadas, quites ni cambies campos sin avisar a Aitor: la política de privacidad los enumera.
 - El logo no se modifica: no le añadas líneas, hilos, fondos ni otros elementos, y déjale aire alrededor.
 - Web orgánica y muy visual: formas suaves (paneles de 18 px, alguna esquina grande curvada), bloques de color y el corazón de Kora para destacar lo importante. Evita lo que parece hecho con IA: iconos genéricos, puntitos, etiquetas en mayúsculas. Sin sombras decorativas, degradados, fotos de stock ni ilustraciones.
 - Todo el texto alineado a la izquierda; nada de bloques centrados, salvo el cierre (lema y logo; sin repetir debajo del lema el correo ni Instagram). Las citas van en letra recta, sin cursiva.
@@ -71,7 +72,7 @@ Si ella te pasa una foto: guárdala en `img/` con un nombre claro en minúsculas
 
 ## Antes de terminar, comprueba
 
-- Que la web se sigue viendo bien en la pantalla de referencia: iPhone 13 con Safari, 390 x 664 px (lo que se ve con las barras de Safari visibles). Es el escenario peor: la pantalla más pequeña de las habituales y de las más usadas. Si funciona ahí, funciona en las grandes, así que se decide primero en ella. Y también a 1440 px de ancho. Si puedes ejecutar comandos, `npm run pantallas` lo comprueba y deja capturas en `capturas/`. `package.json` y la carpeta `tests/` solo sirven para esa prueba: no son de la web y no añadas nada ahí.
+- Que la web se sigue viendo bien en la pantalla de referencia: iPhone 13 con Safari, 390 x 664 px (lo que se ve con las barras de Safari visibles). Es el escenario peor: la pantalla más pequeña de las habituales y de las más usadas. Si funciona ahí, funciona en las grandes, así que se decide primero en ella. Y también a 1440 px de ancho. Si puedes ejecutar comandos, `npm run pantallas` lo comprueba y deja capturas en `capturas/`. La carpeta `tests/` solo sirve para esa prueba, y `package.json` lo usan las pruebas y el envío del formulario: no añadas nada ahí.
 - Que no queda ningún `{{`, etiqueta sin cerrar ni enlace roto.
 - Que los enlaces internos del menú (`#grupo`, `#nosotras`, `#preparacion`, `#preguntas`, `#contacto`) siguen llevando a su sección.
 

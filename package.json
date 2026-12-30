@@ -1,7 +1,7 @@
 {
   "name": "kora-landing",
   "private": true,
-  "description": "Landing de Kora Oposiciones. Este package.json solo sirve para las pruebas de pantalla; la web no se compila con npm.",
+  "description": "Landing de Kora Oposiciones. La web no se compila con npm: nodemailer es para api/contacto.js (envío del formulario) y el resto, para las pruebas y los estilos.",
   "scripts": {
     "servir": "python3 -m http.server 4173 --bind 127.0.0.1",
     "pantallas": "playwright test",
@@ -15,5 +15,8 @@
     "@playwright/test": "^1.65.2",
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "nodemailer": "^11.4.1"
   }
 }

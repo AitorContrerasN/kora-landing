@@ -57,7 +57,7 @@ Diferencias con Cookiebot: no hay registro central de consentimientos ni escaneo
 
 Todos llevan `event_id`. Google lo envía en la petición con el nombre `evnid`.
 
-`contact`: `email` en `contacto` o `cierre`; `instagram` en `cierre`. En estos dos cuenta el clic, no que el mensaje llegue a enviarse. `formulario` en `contacto` cuenta solo cuando Web3Forms confirma el envío, no al pulsar el botón.
+`contact`: `email` en `contacto` o `cierre`; `instagram` en `cierre`. En estos dos cuenta el clic, no que el mensaje llegue a enviarse. `formulario` en `contacto` cuenta solo cuando Gmail acepta el envío, no al pulsar el botón.
 
 | `engagement_type` | `engagement_value` | Cuándo |
 |---|---|---|
@@ -70,7 +70,7 @@ Todos llevan `event_id`. Google lo envía en la petición con el nombre `evnid`.
 | `preparacion` | formacion, temario, programacion, situaciones, supuestos, defensa_oral, correcciones | Abre esa pestaña |
 | `manifiesto` | opositar, infancia, innovacion, coherencia, identidad, tribu | Abre esa pestaña |
 | `faq` | online, horas, nunca_opositado, individual_grupal, programacion_previa, misma_programacion, enfoque_compartido, escuela_viva, pruebas, temario_propio | Abre esa pregunta |
-| `formulario` | inicio, error_validacion, error_envio | `inicio`: primer dato escrito o marcado, una vez por carga. `error_validacion`: cada intento de envío con algún campo mal. `error_envio`: Web3Forms falla o no responde |
+| `formulario` | inicio, error_validacion, error_envio | `inicio`: primer dato escrito o marcado, una vez por carga. `error_validacion`: cada intento de envío con algún campo mal. `error_envio`: el envío falla o no responde |
 | `cmp` | accept, deny | Primera respuesta con «Aceptar todas» o «Rechazar todas». `deny` se queda en el dataLayer: en modo básico no llega a GA4. Una elección a medida no se cuenta |
 
 Cerrar algo, o pulsar lo que ya está abierto, no cuenta.
@@ -103,7 +103,5 @@ Las vistas previas de Vercel también cargan GTM y envían datos a GA4. Se disti
 
 ## Pendiente
 
-- Web3Forms: guarda los envíos tres años por defecto. Si se acorta en los ajustes del formulario, actualizar `privacidad.html`.
-- Web3Forms: revisar su contrato de tratamiento de datos (https://web3forms.com/dpa) y completar las cláusulas contractuales tipo de su sección 10. Después, añadir esa garantía a `privacidad.html`.
 - El titular de los textos legales es provisional (Aitor). Al cambiarlo, actualizar `aviso-legal.html` y `privacidad.html`.
 - Revisión de los textos legales por un profesional.

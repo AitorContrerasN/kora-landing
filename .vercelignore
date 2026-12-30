@@ -2,8 +2,6 @@ README.md
 AGENTS.md
 GUIA.md
 tailwind.input.css
-package.json
-package-lock.json
 playwright.config.js
 tests
 docs

@@ -76,11 +76,11 @@ if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/[?&]gtm=1/.test(locat
 <div class="c-intro"><p class="etiqueta">Contacto</p><h2>Hablemos. Nos gustaría conocerte.</h2></div>
 <div class="pasos c-reserva"><ol><li>Rellena el formulario.</li><li>Te confirmamos si queda sitio.</li><li>Vemos juntas si Kora encaja en lo que buscas.</li></ol><p class="pasos-nota">Las plazas son <strong>limitadas</strong>.</p></div>
 <div class="panel c-form"><form id="formulario" novalidate class="flex flex-col gap-5">
-<div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" name="Nombre" type="text" autocomplete="name" required aria-describedby="c-nombre-e"><p id="c-nombre-e" class="error"></p></div>
-<div class="campo"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-e"><p id="c-email-e" class="error"></p></div>
-<div class="campo"><label for="c-tel">Teléfono (opcional)</label><input id="c-tel" name="Teléfono" type="tel" autocomplete="tel"></div>
+<div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" maxlength="100" name="Nombre" type="text" autocomplete="name" required aria-describedby="c-nombre-e"><p id="c-nombre-e" class="error"></p></div>
+<div class="campo"><label for="c-email">Email</label><input id="c-email" maxlength="254" name="email" type="email" autocomplete="email" required aria-describedby="c-email-e"><p id="c-email-e" class="error"></p></div>
+<div class="campo"><label for="c-tel">Teléfono (opcional)</label><input id="c-tel" maxlength="30" name="Teléfono" type="tel" autocomplete="tel"></div>
 <fieldset class="opciones"><legend>¿En qué momento de la preparación estás? <span class="font-normal">(opcional)</span></legend><label><input type="radio" name="Situación" value="Es mi primera oposición">Es mi primera oposición</label><label><input type="radio" name="Situación" value="Ya he opositado">Ya he opositado</label><label><input type="radio" name="Situación" value="Ya trabajo como maestra">Ya trabajo como maestra</label></fieldset>
-<div class="campo"><label for="c-msg">¿Algo más que quieras contarnos? (opcional)</label><input id="c-msg" name="Mensaje" type="text" autocomplete="off"></div>
+<div class="campo"><label for="c-msg">¿Algo más que quieras contarnos? (opcional)</label><input id="c-msg" maxlength="2000" name="Mensaje" type="text" autocomplete="off"></div>
 <label class="casilla"><input id="c-online" name="Interés en modalidad online" value="Sí" type="checkbox">Me interesa una futura modalidad íntegramente online.</label>
 <div><label class="casilla"><input id="c-priv" name="Acepta la política de privacidad" value="Sí" type="checkbox" required aria-describedby="c-priv-e"><span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener" class="underline">política de privacidad</a>.</span></label><p id="c-priv-e" class="error"></p></div>
 <div><button type="submit" class="boton boton-accion">Enviar mensaje</button><p class="nota-form">Usaremos tus datos solo para responder a tu consulta.</p></div>
@@ -114,10 +114,7 @@ if(e.key==='Escape'){poner(false);b.focus()}
 if(e.key==='Tab'){var f=[b].concat([].slice.call(m.querySelectorAll('a'))),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 window.matchMedia('(min-width:64rem)').addEventListener('change',function(e){if(e.matches)poner(false)});
 
-/* Formulario. Para que envíe a kora.oposiciones@gmail.com, pega entre las comillas la clave de Web3Forms.
-   Con la clave puesta: envía de verdad. Sin clave: no envía nada y avisa. Correo e Instagram se muestran siempre. */
-var CLAVE_FORMULARIO='0327b085-4386-4954-9a3e-4dfc10d4e05f';
-
+/* Formulario: lo envía api/contacto.js al Gmail de Kora. Documentación: docs/formulario.md */
 var form=document.getElementById('formulario'),aviso=document.getElementById('aviso');
 function revisar(c){var t='';if(c.validity.valueMissing)t=c.type==='checkbox'?'marca la casilla de privacidad.':c.type==='email'?'escribe tu email.':'escribe tu nombre.';else if(!c.validity.valid)t='el email no parece correcto.';
 c.setAttribute('aria-invalid',t?'true':'false');document.getElementById(c.id+'-e').textContent=t;return !t}
@@ -128,11 +125,9 @@ function avisarMedicion(estado){document.dispatchEvent(new CustomEvent('kora:for
 form.addEventListener('submit',function(e){e.preventDefault();aviso.textContent='';
 var mal=obligatorios.filter(function(c){return !revisar(c)});
 if(mal.length){avisarMedicion('error_validacion');mal[0].focus();return}
-if(!CLAVE_FORMULARIO){aviso.textContent='Tu solicitud todavía no se ha enviado: este formulario aún no está activo. Puedes escribirnos a kora.oposiciones@gmail.com o por Instagram, en @kora.oposiciones.';return}
-var boton=form.querySelector('[type=submit]'),datos=new FormData(form);
-datos.append('access_key',CLAVE_FORMULARIO);datos.append('subject','Nuevo mensaje desde la web de Kora');
+var boton=form.querySelector('[type=submit]'),datos=Object.fromEntries(new FormData(form));
 boton.disabled=true;aviso.textContent='Enviando…';
-fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:datos})
+fetch('/api/contacto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)})
 .then(function(r){return r.json()}).then(function(r){if(!r.success)throw 0;avisarMedicion('enviado');form.reset();aviso.textContent='';form.hidden=true;var g=document.getElementById('gracias');g.hidden=false;g.focus()})
 .catch(function(){avisarMedicion('error_envio');aviso.textContent='No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a kora.oposiciones@gmail.com.'})
 .then(function(){boton.disabled=false})});
