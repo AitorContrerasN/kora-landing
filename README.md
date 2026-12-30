@@ -1,6 +1,6 @@
 # Kora · landing (maqueta)
 
-Estado: **maqueta publicada**. Versión vigente: **v4** (2026-12-05). El formulario envía con Web3Forms desde el 2026-12-23. La web no está indexada en buscadores (noindex por meta y por cabecera).
+Estado: **maqueta publicada**. Versión vigente: **v4** (2026-12-05). El formulario envía al Gmail de Kora. La web no está indexada en buscadores (noindex por meta y por cabecera).
 
 Documentación:
 - [docs/decisiones.md](docs/decisiones.md): qué se ha decidido, por qué, mapa de versiones y lo pendiente. **Empieza por aquí si llegas nuevo.**
@@ -11,12 +11,12 @@ Documentación:
 Antes de dar un cambio por bueno: `npm install`, `npm run pantallas:instalar` (la primera vez) y `npm run pantallas`, que pasa la prueba de pantalla y la de contenido.
 
 ## Qué es
-Una landing de una sola página para Kora Oposiciones (preparación de oposiciones de Educación Infantil, Comunitat Valenciana, presencial en Petrer). Es un HTML estático con Tailwind CSS v4, sin backend. Vercel no compila nada: `styles.css` se genera antes de subir los cambios con `npx @tailwindcss/cli@4 -i tailwind.input.css -o styles.css --minify` (necesita `tailwindcss@4` instalado).
+Una landing de una sola página para Kora Oposiciones (preparación de oposiciones de Educación Infantil, Comunitat Valenciana, presencial en Petrer). Es un HTML estático con Tailwind CSS v4 y una sola función de servidor, la del formulario. Vercel no compila nada: `styles.css` se genera antes de subir los cambios con `npx @tailwindcss/cli@4 -i tailwind.input.css -o styles.css --minify` (necesita `tailwindcss@4` instalado).
 
 ## De dónde salen y a dónde van los datos
 - El diseño nace en el lienzo de Claude «Kora creatividad versiones», pestaña Web (https://claude.ai/artifact/JX3kbMyHtAuCZ1PeBoxEzg#page-web), archivo `project/Landing.dc.html`.
 - `index.html` se generó desde ese archivo con un script que despliega los bucles (método, grupo, preguntas, testimonios) en HTML fijo. Desde ahora la fuente de verdad es `index.html`: si cambias el lienzo, no se actualiza solo.
-- Formulario: envía a Web3Forms (`api.web3forms.com`) con la clave de `CLAVE_FORMULARIO` (script de `index.html`), activa desde el 2026-12-23. Sin clave no envía nada y avisa a la visitante de que escriba por correo o Instagram. Medición en `docs/medicion.md`.
+- Formulario: lo envía `api/contacto.js`, una función en Vercel, al Gmail de Kora. Todo está explicado en [docs/formulario.md](docs/formulario.md).
 - Medición: banner de cookies propio, GTM y GA4. Todo está explicado en [docs/medicion.md](docs/medicion.md).
 
 ## Dónde corre
@@ -145,7 +145,7 @@ index.html ──servidor local :4173──▶ Playwright + WebKit (iPhone 13 / 
 ```
 En texto: la web local se abre con el motor de Safari en dos tamaños; el resultado sale por la terminal y las capturas quedan en `capturas/`.
 
-De qué depende: Node y npm, `@playwright/test` (dependencia de desarrollo, en `package.json`), el motor WebKit de Playwright (en `~/Library/Caches/ms-playwright/`) y `python3`. No afecta a la web publicada: `package.json` y las pruebas no se despliegan.
+De qué depende: Node y npm, `@playwright/test` (dependencia de desarrollo, en `package.json`), el motor WebKit de Playwright (en `~/Library/Caches/ms-playwright/`) y `python3`. No afecta a la web publicada: las pruebas no se despliegan. `package.json` sí, porque el formulario necesita `nodemailer`.
 
 Cómo usarlo:
 1. Primera vez en un equipo: `npm install` y `npm run pantallas:instalar`.

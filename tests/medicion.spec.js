@@ -153,10 +153,10 @@ test('cada sección cuenta una vez al recorrer la página', async ({ page }) => 
 });
 
 test('formulario: inicio, errores y envío confirmado, sin datos personales', async ({ page }) => {
-  // Web3Forms simulado: primero falla y luego acepta. Ninguna prueba envía nada de verdad.
+  // Función de envío simulada: primero falla y luego acepta. Ninguna prueba envía nada de verdad.
   const respuestas = [false, true];
-  let envios = 0;
-  await page.route('https://api.web3forms.com/**', (r) => r.fulfill({ json: { success: respuestas[envios++] }, headers: { 'Access-Control-Allow-Origin': '*' } }));
+  let envios = 0, recibido;
+  await page.route('**/api/contacto', (r) => { recibido = r.request().postDataJSON(); return r.fulfill({ json: { success: respuestas[envios++] } }); });
   await page.goto('/');
   await boton(page, 'aceptar');
   const enviar = page.locator('#formulario [type=submit]');
@@ -177,6 +177,7 @@ test('formulario: inicio, errores y envío confirmado, sin datos personales', as
   await expect(page.locator('#gracias')).toBeVisible();
   expect(await medidos()).toEqual(['error_validacion', 'inicio', 'error_envio', 'contact:contacto']);
   expect(envios).toBe(2);
+  expect(recibido).toEqual({ Nombre: 'Persona Prueba', email: 'persona@example.com', Teléfono: '600000000', Mensaje: 'Mensaje secreto', 'Acepta la política de privacidad': 'Sí' });
   const contacto = (await eventos(page, 'contact'))[0];
   expect(contacto.engagement_type).toBeUndefined();
   expect(contacto.event_id).toBeTruthy();

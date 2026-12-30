@@ -20,6 +20,12 @@ main (25ac63e, PR #1) ─┐
 ```
 En texto: cada versión se construyó encima de la anterior; la v4 entra en `main` por un PR, y al fusionarlo Vercel publica.
 
+## 2026-12-30 · Formulario propio, sin Web3Forms (Aitor)
+
+- **Decisión:** el formulario lo envía una función propia en Vercel (`api/contacto.js`) con el Gmail de Kora. Sustituye a Web3Forms, que mandaba los datos a una empresa de India y guardaba copia tres años. Descartados Google Apps Script (otro panel que mantener) y Resend (otro proveedor con los datos).
+- **Consecuencia:** quedan sin efecto los puntos sobre Web3Forms de la entrada siguiente. `package.json` pasa a desplegarse, porque la función necesita `nodemailer`.
+- **Pendiente:** borrar en Web3Forms los envíos guardados y el formulario. Su clave sigue en el historial público del repositorio. Detalle en [formulario.md](formulario.md).
+
 ## 2026-12-30 · Medición del formulario y privacidad (Aitor)
 
 - **Contexto:** el formulario volvió con el PR #10, conectado a Web3Forms, sin medición y sin aparecer en la política de privacidad.
