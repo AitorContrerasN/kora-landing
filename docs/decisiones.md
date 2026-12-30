@@ -20,6 +20,14 @@ main (25ac63e, PR #1) ─┐
 ```
 En texto: cada versión se construyó encima de la anterior; la v4 entra en `main` por un PR, y al fusionarlo Vercel publica.
 
+## 2026-12-30 · Medición del formulario y privacidad (Aitor)
+
+- **Contexto:** el formulario volvió con el PR #10, conectado a Web3Forms, sin medición y sin aparecer en la política de privacidad.
+- **Decisión:** el envío confirmado es un `contact` más, con `contact_method: formulario`. Así el evento clave de GA4 reúne todas las vías de contacto. El inicio y los errores son `engagement`.
+- **Decisión:** GTM no cambia. La versión 5 publicada ya recoge `contact` y `engagement` con sus parámetros.
+- **Decisión:** la política de privacidad describe el formulario y Web3Forms (Web3Creative, India). Fuente: su [documentación](https://docs.web3forms.com/getting-started/faq).
+- **Pendiente:** acortar la conservación en Web3Forms y completar sus cláusulas contractuales tipo. Detalle en [medicion.md](medicion.md).
+
 ## 2026-12-23 · Medición y banner de cookies (Aitor)
 
 - **Decisión:** banner propio con el funcionamiento de Cookiebot, sin contratarlo, porque Kora es una web personal y no se quiere gastar dinero.

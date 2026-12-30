@@ -48,7 +48,7 @@ Archivos:
 - Por ahora la web no lleva fotos: no añadas ninguna si la profesora no lo pide.
 - No publicar fotos propias con niñas, niños o personas reconocibles sin autorización por escrito.
 - Los bloques verde oliva llevan una textura de lino muy sutil (`textura-lino.png`). El color no cambia.
-- El formulario envía solo cuando se pega la clave de Web3Forms en `CLAVE_FORMULARIO` (en `index.html`). Antes de activarlo hace falta la política de privacidad.
+- El formulario está activo y envía con Web3Forms (`CLAVE_FORMULARIO`, en `index.html`). No añadas, quites ni cambies campos sin avisar a Aitor: la política de privacidad los enumera.
 - El logo no se modifica: no le añadas líneas, hilos, fondos ni otros elementos, y déjale aire alrededor.
 - Web orgánica y muy visual: formas suaves (paneles de 18 px, alguna esquina grande curvada), bloques de color y el corazón de Kora para destacar lo importante. Evita lo que parece hecho con IA: iconos genéricos, puntitos, etiquetas en mayúsculas. Sin sombras decorativas, degradados, fotos de stock ni ilustraciones.
 - Todo el texto alineado a la izquierda; nada de bloques centrados, salvo el cierre (lema y logo; sin repetir debajo del lema el correo ni Instagram). Las citas van en letra recta, sin cursiva.
